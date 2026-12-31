@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [SpringBoot, yml配置, 多环境配置, 环境切换, 开发环境, 生产环境, 测试环境, profiles配置]
 tags: [SpringBoot, 配置管理, Java开发]
 description: 详细介绍SpringBoot项目中yml配置文件的多环境配置方法，包括多文件方式、单文件方式和pom.xml配置方式，帮助开发者优雅地管理不同环境的配置。
-image: https://bianliangrensheng.cn/gImage/title/springboot-yml-config.png
+image: /img/blog-covers/springboot-yml-config.png
 ---
 
 # SpringBoot的yml多环境配置方法

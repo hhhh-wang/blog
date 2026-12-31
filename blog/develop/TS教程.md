@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [TypeScript, JavaScript, 前端开发]
 keywords: [TypeScript教程, TS入门, TypeScript基础, TypeScript高级特性, TS类型系统, 接口, 泛型, 装饰器]
 description: 全面讲解TypeScript开发技术，从环境搭建、基础语法到高级特性，帮助前端和Node.js开发者提升代码质量和开发效率
-image: https://bianliangrensheng.cn/gImage/title/typescript-tutorial.png
+image: /img/blog-covers/typescript-tutorial.png
 date: 2025-03-29
 ---
 

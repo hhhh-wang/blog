@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Ubuntu, MySQL8, 数据库安装, 环境变量, Linux, 开发环境, MySQL配置, Ubuntu Server]
 tags: [Ubuntu, MySQL, 环境配置, 数据库]
 description: 详细介绍在Ubuntu Server上手动安装MySQL8数据库并正确配置环境变量的完整步骤，帮助开发者快速搭建MySQL数据库环境
-image: https://bianliangrensheng.cn/gImage/title/ubuntu-mysql-cover.png
+image: /img/blog-covers/ubuntu-mysql-cover.png
 date: 2025-05-02
 ---
 

@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Cursor, 编程效率, AI编程, 代码编辑器, 开发工具, 编程技巧]
 tags: [Cursor, 开发工具, AI编程, 编程效率]
 description: 深入解析Cursor编辑器的实用技巧，从基础快捷键到高级AI功能，全方位提升你的编程效率。结合实际案例，帮助你掌握这款强大的AI辅助编程工具。
-image: https://bianliangrensheng.cn/gImage/title/cursor-tips-tricks.png
+image: /img/blog-covers/cursor-tips-tricks.png
 date: 2025-03-25
 ---
 

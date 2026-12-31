@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Ubuntu, Node.js, npm, 环境变量, Linux, 开发环境, Node21, Ubuntu Server, 前端开发]
 tags: [Ubuntu, Node.js, 环境配置, 前端开发]
 description: 详细介绍在Ubuntu Server上手动安装Node.js 21并正确配置环境变量的完整步骤，帮助开发者快速搭建Node.js开发环境
-image: https://bianliangrensheng.cn/gImage/title/ubuntu-node-cover.png
+image: /img/blog-covers/ubuntu-node-cover.png
 date: 2025-05-02
 ---
 

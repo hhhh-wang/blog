@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [Cursor, AI编程助手, Agent模式, Ask模式, Manual模式, 编程效率, 代码生成]
 tags: [Cursor, AI编程, 开发工具, 编程效率]
 description: 详细介绍Cursor编辑器中三种不同模式(Agent、Ask、Manual)的特点、适用场景和使用技巧，帮助开发者根据需求选择最合适的模式，提高编程效率。
-image: https://bianliangrensheng.cn/gImage/title/cursor-modes.png
+image: /img/blog-covers/cursor-modes.png
 ---
 
 # Cursor agent ask manual区别

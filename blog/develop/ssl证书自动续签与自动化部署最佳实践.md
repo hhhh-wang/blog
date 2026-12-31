@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [SSL证书, 自动续签, 自动化部署, httpsok, 免费证书管理, 证书监控, Nginx配置, 运维效率提升]
 tags: [HTTPS,SSL证书,自动化部署,DevOps,httpsok]
 description: 分享如何使用 httpsok 解决免费SSL证书自动续签的痛点,真正实现证书管理自动化。
-image: https://bianliangrensheng.cn/gImage/title/ssl-certificate-auto-renewal-and-deployment-best-practices.jpg
+image: /img/blog-covers/ssl-certificate-auto-renewal-and-deployment-best-practices.png
 ---
 
 # SSL证书自动续签与自动化部署最佳实践

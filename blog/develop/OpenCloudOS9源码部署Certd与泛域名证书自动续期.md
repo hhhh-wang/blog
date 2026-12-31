@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [Certd, OpenCloudOS 9, 泛域名证书, 证书自动续期, DNS-01, 腾讯云DNSPod, Nginx, Node.js, systemd]
 tags: [Certd, SSL证书, 泛域名证书, Nginx, OpenCloudOS, 自动化运维]
 description: 记录在 OpenCloudOS 9 上以源码方式部署 Certd，接入 Nginx 与腾讯云 DNSPod，自动申请并部署泛域名证书的完整过程，包含 Node.js 22 安装、systemd 托管、常见故障排查与数据备份升级。
-image: https://bianliangrensheng.cn/gImage/title/certd-opencloudos9-source-deployment.png
+image: /img/blog-covers/certd-opencloudos9-source-deployment.png
 ---
 
 # OpenCloudOS 9 源码部署 Certd 与泛域名证书自动续期

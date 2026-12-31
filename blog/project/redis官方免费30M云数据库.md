@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Redis,云数据库,RedisLabs,缓存,数据库]
 tags: [Redis,云数据库,缓存,数据库]
 description: 详细介绍如何注册并使用Redis官方提供的免费30MB云数据库服务，包括注册流程、配置步骤和连接方法
-image: https://bianliangrensheng.cn/gImage/title/redis-cloud.png
+image: /img/blog-covers/redis-cloud.png
 date: 2025-04-05
 ---
 

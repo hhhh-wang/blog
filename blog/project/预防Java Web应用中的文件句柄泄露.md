@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [文件句柄泄露, 临时文件管理, Java IO异常, Tomcat文件处理, 资源释放]
 tags: [Java性能优化, Web服务器管理, 资源释放, 异常处理, Spring开发]
 description: 详解如何在Java Web应用中彻底解决文件上传过程中的临时文件删除失败问题，包括IO流正确关闭、CustomMultipartFile实现和最佳实践
-image: https://bianliangrensheng.cn/gImage/title/preventing-file-handle-java-web-applications.png
+image: /img/blog-covers/preventing-file-handle-java-web-applications.png
 date: 2025-04-17
 ---
 

@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [Apifox, 自动生成接口文档, API 文档, 零代码侵入, 团队协作, IDEA 插件, 接口同步, 开发工具]
 tags:  [Apifox ,Idea,Project]
 description: 告别繁琐的手动API文档编写！本文详细介绍如何使用Apifox自动生成接口文档，从安装配置到一键生成，让团队协作更高效，代码更整洁。一个现代化的API文档解决方案。
-image: https://bianliangrensheng.cn/gImage/title/apifox-auto-generates.jpg
+image: /img/blog-covers/apifox-auto-generates.png
 ---
 
 # Apifox：自动生成API接口文档解析

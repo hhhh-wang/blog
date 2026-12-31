@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [GitHub, 图床, 免费图床, 图片上传, PicGo, Typora, GitHub 仓库, 静态资源]
 tags: [GitHub,PicGo,JsDelivr]
 description: 使用GitHub 图床,无论是博客写作还是前端项目开发，这都将是一个非常棒的方式
-image: https://bianliangrensheng.cn/gImage/title/apifox-auto-generates.jpg
+image: /img/blog-covers/apifox-auto-generates.png
 ---
 
 # 使用GitHub搭建免费的图床教程

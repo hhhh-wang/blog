@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Ubuntu, Redis, 数据库安装, 编译安装, Linux, 缓存数据库, 源码编译, Ubuntu Server]
 tags: [Ubuntu, Redis, 环境配置, 数据库, 缓存]
 description: 详细介绍在Ubuntu Server上从源码编译安装Redis并正确配置生产环境的完整步骤，帮助开发者搭建高性能Redis缓存服务
-image: https://bianliangrensheng.cn/gImage/title/ubuntu-redis-cover.png
+image: /img/blog-covers/ubuntu-redis-cover.png
 date: 2025-04-05
 ---
 

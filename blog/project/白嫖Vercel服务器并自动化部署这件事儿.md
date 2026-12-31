@@ -6,7 +6,7 @@ authors: bianliang
 tags: [github, action, vercel]
 keywords: [自动化部署, GitHub Actions, Vercel, 部署流程, CI/CD, 项目管理, 集成开发, 开源工具]
 description: 详细介绍如何利用 GitHub Actions 实现项目自动部署到 Vercel，包括完整配置步骤和最佳实践。
-image: https://bianliangrensheng.cn/gImage/title/about-my-github-actions-automation-deployment.jpg
+image: /img/blog-covers/about-my-github-actions-automation-deployment.png
 ---
 
 最近我把博客的部署方式从手动部署改成了使用 GitHub Actions 自动部署，这让我体会到了自动化带来的便利。在这篇文章中，我想分享一下这个转变的过程。

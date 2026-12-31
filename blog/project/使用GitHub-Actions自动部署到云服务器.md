@@ -6,7 +6,7 @@ authors: bianliang
 tags: [github, action, cloud]
 keywords: [GitHub Actions, 自动部署, 云服务器, Nginx 配置, SSH 密钥配置, Node.js 环境, 部署流程, 流水线配置]
 description: 详细介绍如何利用 GitHub Actions 实现项目自动部署到云服务器，包括完整配置步骤和最佳实践。
-image: https://bianliangrensheng.cn/gImage/title/deploy-to-cloud-server-with-github-actions.jpg
+image: /img/blog-covers/deploy-to-cloud-server-with-github-actions.png
 ---
 
 在上一篇文章中，讲解了如何使用 GitHub Actions 自动部署到 Vercel。这次，来看看如何将项目自动部署到自己的云服务器上。

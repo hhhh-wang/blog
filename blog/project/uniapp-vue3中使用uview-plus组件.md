@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [UniApp, Vue3, uView-Plus, 组件库, 跨端开发, 移动应用, 小程序]
 tags: [UniApp, Vue3, uView-Plus, 前端开发, 跨端开发]
 description: 全面解析在UniApp Vue3项目中集成和使用uView-Plus组件库的方法，从环境搭建到高级应用，帮助开发者快速构建美观、高效的跨端应用
-image: https://bianliangrensheng.cn/gImage/title/uniapp-vue3-uview.png
+image: /img/blog-covers/uniapp-vue3-uview.png
 date: 2025-04-14
 ---
 

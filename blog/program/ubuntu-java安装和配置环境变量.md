@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [Ubuntu, Java, JDK, 环境变量, Linux, 开发环境, Java安装, Ubuntu Server]
 tags: [Ubuntu, Java, 环境配置]
 description: 详细介绍在Ubuntu Server上安装Java JDK并正确配置环境变量的完整步骤，帮助开发者快速搭建Java开发环境
-image: https://bianliangrensheng.cn/gImage/title/ubuntu-java-cover.png
+image: /img/blog-covers/ubuntu-java-cover.png
 date: 2025-05-02
 ---
 

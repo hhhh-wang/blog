@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [FRP, 内网穿透, 支付回调, 本地开发, 服务器配置]
 keywords: [FRP内网穿透,本地开发环境,支付回调测试,微信支付,支付宝支付,frp配置,内网映射,远程访问]
 description: 详细介绍如何使用FRP实现内网穿透，解决本地开发环境接收支付回调的问题。包含服务器端与客户端的完整配置与启动方法，以及常见问题解答。
-image: https://bianliangrensheng.cn/gImage/title/frp-network-penetration.png
+image: /img/blog-covers/frp-network-penetration.png
 date: 2025-07-20
 ---
 

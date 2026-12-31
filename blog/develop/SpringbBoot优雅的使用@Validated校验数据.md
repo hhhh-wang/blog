@@ -6,7 +6,7 @@ authors: bianliang
 keywords: [SpringBoot, Validated, 数据校验, 参数校验, 请求参数, 表单验证, Bean Validation]
 tags: [SpringBoot, Java开发, 后端开发]
 description: 详细介绍SpringBoot项目中如何使用@Validated注解进行优雅的数据校验，包括常用校验注解、自定义校验器、全局异常处理等内容，帮助开发者提高代码质量和开发效率。
-image: https://bianliangrensheng.cn/gImage/title/springboot-validated.png
+image: /img/blog-covers/springboot-validated.png
 ---
 
 # SpringBoot优雅的使用@Validated校验数据

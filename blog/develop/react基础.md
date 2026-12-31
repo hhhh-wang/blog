@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [React, 前端开发, JavaScript框架]
 keywords: [React教程, React入门, React基础, React组件, React Hooks, JSX语法, 虚拟DOM, 状态管理]
 description: 详细讲解React框架的基础知识和高级特性，包括JSX语法、组件化开发、状态管理、生命周期等核心概念，帮助前端开发者快速掌握React开发技能
-image: https://bianliangrensheng.cn/gImage/title/react-basic.png
+image: /img/blog-covers/react-basic.png
 date: 2025-03-30
 ---
 

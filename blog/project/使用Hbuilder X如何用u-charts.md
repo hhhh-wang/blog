@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [HbuilderX,u-charts,数据可视化,uni-app,前端图表]
 tags: [HbuilderX,u-charts,数据可视化,uni-app]
 description: 详细介绍在HbuilderX中如何使用u-charts组件方式实现数据可视化图表，包括安装配置、目录结构和实例代码
-image: https://bianliangrensheng.cn/gImage/title/ucharts-cover.png
+image: /img/blog-covers/ucharts-cover.png
 date: 2025-04-04
 ---
 

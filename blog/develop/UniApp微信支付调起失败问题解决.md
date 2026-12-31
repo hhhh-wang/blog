@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [UniApp, 微信支付, App开发, 支付集成, 安卓支付]
 keywords: [UniApp微信支付,微信支付调起失败,商户参数错误,requestPayment失败,微信开放平台,应用签名]
 description: 详细解析UniApp集成微信支付时遇到"商户参数错误"或调起失败的解决方案，包含完整配置步骤与代码示例。
-image: https://bianliangrensheng.cn/gImage/title/wechat-payment-solution.png
+image: /img/blog-covers/wechat-payment-solution.png
 date: 2025-07-16
 ---
 

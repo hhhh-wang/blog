@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [SEO, 网站优化, 搜索引擎优化, 技术教程, 数字营销, 网站运营, AI优化]
 keywords: [SEO入门教程, 搜索引擎优化指南, SEO优化方法, 技术SEO, 内容SEO, 外链优化, SEO工具, SEO趋势, AI SEO]
 description: 这是一份面向的SEO完全指南，从基础概念到实战技巧，结合AI发展趋势，帮助你全面掌握现代搜索引擎优化技术，提升网站排名和流量。
-image: https://bianliangrensheng.cn/gImage/title/seo-mastery-2025.png
+image: /img/blog-covers/seo-mastery-2025.png
 date: 2025-03-05
 ---
 

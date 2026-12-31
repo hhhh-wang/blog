@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [SEO文章写作, 内容优化, 关键词布局, 用户体验, 搜索引擎优化, 内容创作, 写作技巧, 转化率优化]
 tags: [内容策略, SEO技巧, 写作指南, 技术写作, 搜索优化, 内容营销]
 description: 本文详细解析如何创作高效的SEO文章，从关键词研究到内容结构，从标题优化到用户体验，一步步教你打造既能吸引搜索引擎又能提高转化率的高质量内容。
-image: https://bianliangrensheng.cn/gImage/title/seo-content-writing-guide.png
+image: /img/blog-covers/seo-content-writing-guide.png
 date: 2025-03-22
 ---
 

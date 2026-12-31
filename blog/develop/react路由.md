@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [React, React Router, 前端路由, SPA, 单页应用, 路由配置, React Hooks]
 tags: [React, 前端开发, 路由管理]
 description: 深入解析React Router 6的核心概念、内置组件和钩子函数，带你掌握现代前端路由配置技巧，轻松构建复杂的单页面应用。
-image: https://bianliangrensheng.cn/gImage/title/react-router-v6.png
+image: /img/blog-covers/react-router-v6.png
 date: 2025-04-05
 ---
 

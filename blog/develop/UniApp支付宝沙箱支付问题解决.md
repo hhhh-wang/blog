@@ -5,7 +5,7 @@ authors: [bianliang]
 tags: [UniApp, 支付宝支付, 沙箱环境, App开发, 支付集成]
 keywords: [UniApp支付宝支付,支付宝沙箱环境,商家订单参数异常,requestPayment失败,支付宝SDK配置,EnvUtils.setEnv,安卓支付集成]
 description: 详细解析UniApp集成支付宝沙箱环境支付时遇到"商家订单参数异常"错误的解决方案，包含完整代码示例与实现步骤。
-image: https://bianliangrensheng.cn/gImage/title/alipay-sandbox-solution.png
+image: /img/blog-covers/alipay-sandbox-solution.png
 date: 2025-07-15
 ---
 

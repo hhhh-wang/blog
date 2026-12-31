@@ -5,7 +5,7 @@ authors: bianliang
 keywords: [JWT, 认证, 授权, 令牌, token, 安全, API, 前后端分离, OAuth2.0, 无状态认证]
 tags: [JWT, 认证授权, Web安全, API开发]
 description: 深入剖析JWT令牌认证机制的工作原理、实现方法及最佳实践，从基础概念到实战案例，帮助开发者构建安全可靠的身份验证系统
-image: https://bianliangrensheng.cn/gImage/title/jwt-authentication.png
+image: /img/blog-covers/jwt-authentication.png
 date: 2025-03-25
 ---
 
