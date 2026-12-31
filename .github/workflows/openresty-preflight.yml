@@ -1,13 +1,13 @@
-name: OpenResty migration process check
+name: Certbot image test
 
 on:
   workflow_dispatch:
 
 jobs:
-  inspect:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect certificate process
+      - name: Pull Certbot image
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -15,15 +15,8 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
           script_stop: true
-          command_timeout: 10m
+          command_timeout: 15m
           script: |
             set -eu
-            echo "--- process tree ---"
-            ps -ef | grep -E "[a]cme|[c]url|[o]penresty|[d]ocker compose|[b]ash -c" || true
-            echo "--- ports ---"
-            ss -lntp | grep -E ':(80|443)\b' || true
-            echo "--- certificate ---"
-            openssl x509 -in /model/1panel/apps/openresty/openresty/conf/ssl/fullchain.pem -noout -subject -issuer -dates 2>/dev/null || true
-            echo "--- acme files ---"
-            ls -la /root/.acme.sh 2>/dev/null | tail -30 || true
-            find /root/.acme.sh -maxdepth 2 -type f -name '*.log' -print -exec tail -40 {} \; 2>/dev/null || true
+            docker pull certbot/certbot:latest
+            docker run --rm certbot/certbot:latest certbot --version
