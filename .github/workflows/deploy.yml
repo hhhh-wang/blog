@@ -1,40 +1,50 @@
-name: Deploy to Server
+name: Deploy to OpenResty
 
 on:
   push:
     branches:
-      - main  # 当 main 分支有提交时触发
+      - main
+
+concurrency:
+  group: blog-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   deploy-server:
     runs-on: ubuntu-latest
-    # 作业中的执行步骤
+
     steps:
-      # 步骤 1: 检出代码
-      - uses: actions/checkout@v4 # 使用官方的 checkout Action，从仓库检出代码
+      - uses: actions/checkout@v4
 
-      # 步骤 2: 设置 Node.js 环境
       - name: Setup Node.js
-        uses: actions/setup-node@v4 # 使用官方的 Node.js Action
+        uses: actions/setup-node@v4
         with:
-          node-version: '20' # 指定使用的 Node.js 版本为 20
+          node-version: '20'
 
-      # 步骤 3: 安装 pnpm（Node.js 的包管理工具）
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2 # 使用 pnpm 的官方 GitHub Action
+        uses: pnpm/action-setup@v2
         with:
-          version: '9.8.0' # 指定安装的 pnpm 版本为 9.8.0
+          version: '9.8.0'
 
-      # 步骤 4: 安装依赖
       - name: Install Dependencies
-        run: pnpm install # 使用 pnpm 安装项目依赖
+        run: pnpm install --frozen-lockfile
 
-      # 步骤 5: 构建项目
       - name: Build
-        run: pnpm build # 执行项目的构建脚本
+        env:
+          NODE_ENV: production
+        run: pnpm build
 
-      # 步骤 6: 部署到 服务器
-      - name: Deploy to Server
+      - name: Validate build
+        run: |
+          test -s build/index.html
+          test -s build/404.html
+          test -d build/assets
+          test -d build/img
+
+      - name: Upload static files
         uses: appleboy/scp-action@master
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -44,9 +54,178 @@ jobs:
           source: "build/*"
           target: "/model/blog/build/"
           strip_components: 1
-          
-      - name: Cleanup
-        if: always()
-        run: |
-          rm -rf build
-          rm -rf .docusaurus
+
+      - name: Configure OpenResty and remove blog container entrypoint
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script_stop: true
+          command_timeout: 15m
+          script: |
+            set -eu
+
+            APP_DIR="/model/1panel/apps/openresty/openresty"
+            BUILD_DIR="/model/blog/build"
+            COMPOSE_FILE="$APP_DIR/docker-compose.yml"
+            CERT_FILE="$APP_DIR/conf/ssl/fullchain.pem"
+            KEY_FILE="$APP_DIR/conf/ssl/privkey.pem"
+
+            test -s "$BUILD_DIR/index.html"
+            test -f "$COMPOSE_FILE"
+            test -f "$CERT_FILE"
+            test -f "$KEY_FILE"
+
+            cd "$APP_DIR"
+
+            WEBSITE_DIR=""
+            if [ -f "$APP_DIR/.env" ]; then
+              WEBSITE_DIR="$(sed -n 's/^WEBSITE_DIR=//p' "$APP_DIR/.env" | tail -n 1 | sed 's/^"//; s/"$//')"
+            fi
+            if [ -z "$WEBSITE_DIR" ]; then
+              WEBSITE_DIR="$APP_DIR/website"
+            fi
+
+            mkdir -p "$WEBSITE_DIR/conf.d" "$APP_DIR/backup"
+            BACKUP_DIR="$APP_DIR/backup/blog-openresty-$(date +%Y%m%d%H%M%S)"
+            mkdir -p "$BACKUP_DIR"
+            cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
+            cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
+            if [ -f "$WEBSITE_DIR/conf.d/blog.conf" ]; then
+              cp "$WEBSITE_DIR/conf.d/blog.conf" "$BACKUP_DIR/blog.conf"
+            fi
+
+            MOUNT_LINE="            - /model/blog/build:/model/blog/build:ro"
+            if ! grep -Fqx -- "$MOUNT_LINE" "$COMPOSE_FILE"; then
+              COMPOSE_TMP="$COMPOSE_FILE.tmp"
+              awk -v mount="$MOUNT_LINE" '
+                /\/etc\/localtime:\/etc\/localtime/ && !inserted {
+                  print mount
+                  inserted=1
+                }
+                { print }
+                END {
+                  if (!inserted) {
+                    exit 7
+                  }
+                }
+              ' "$COMPOSE_FILE" > "$COMPOSE_TMP"
+              mv "$COMPOSE_TMP" "$COMPOSE_FILE"
+            fi
+
+            cat > "$WEBSITE_DIR/conf.d/blog.conf" <<'NGINX'
+            server {
+                listen 80;
+                listen [::]:80;
+                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
+
+                location ^~ /.well-known/acme-challenge/ {
+                    root /model/blog/build;
+                    default_type text/plain;
+                    try_files $uri =404;
+                }
+
+                location / {
+                    return 301 https://bianliangrensheng.cn$request_uri;
+                }
+            }
+
+            server {
+                listen 443 ssl http2;
+                listen [::]:443 ssl http2;
+                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
+
+                root /model/blog/build;
+                index index.html;
+
+                ssl_certificate /usr/local/openresty/nginx/conf/ssl/fullchain.pem;
+                ssl_certificate_key /usr/local/openresty/nginx/conf/ssl/privkey.pem;
+                ssl_protocols TLSv1.2 TLSv1.3;
+                ssl_session_cache shared:SSL:10m;
+                ssl_session_timeout 10m;
+
+                add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+                add_header X-Content-Type-Options "nosniff" always;
+                add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+                add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+                location ^~ /.well-known/acme-challenge/ {
+                    root /model/blog/build;
+                    default_type text/plain;
+                    try_files $uri =404;
+                }
+
+                location ~* \.(css|js|map|png|jpg|jpeg|gif|svg|ico|webp|avif|woff|woff2|ttf|eot)$ {
+                    expires 7d;
+                    add_header Cache-Control "public, max-age=604800, immutable";
+                    add_header X-Content-Type-Options "nosniff" always;
+                    try_files $uri =404;
+                }
+
+                location / {
+                    try_files $uri $uri/ $uri.html /404.html;
+                }
+            }
+            NGINX
+
+            docker compose config >/dev/null
+            docker compose run --rm --no-deps openresty openresty -t
+
+            BLOG_EXISTS=false
+            if docker inspect blog >/dev/null 2>&1; then
+              BLOG_EXISTS=true
+              docker update --restart=no blog >/dev/null
+              docker stop blog >/dev/null
+            fi
+
+            rollback() {
+              docker compose down >/dev/null 2>&1 || true
+              if [ "$BLOG_EXISTS" = true ] && ! docker ps --format '{{.Names}}' | grep -Fxq blog; then
+                docker start blog >/dev/null 2>&1 || true
+              fi
+            }
+            trap 'status=$?; if [ "$status" -ne 0 ]; then rollback; fi; exit "$status"' EXIT
+
+            docker compose up -d --no-build
+            docker compose exec -T openresty openresty -t
+
+            ACME_HOME="/root/.acme.sh"
+            if [ ! -x "$ACME_HOME/acme.sh" ]; then
+              if curl -fsSL https://get.acme.sh | sh -s email=kun64855@gmail.com; then
+                :
+              else
+                echo "acme.sh 安装失败，保留现有证书继续提供服务"
+              fi
+            fi
+
+            ACME_BIN="$ACME_HOME/acme.sh"
+            CERT_OK=false
+            if openssl x509 -in "$CERT_FILE" -noout -subject -checkend 2592000 2>/dev/null | grep -q "CN = bianliangrensheng.cn"; then
+              CERT_OK=true
+            fi
+
+            if [ "$CERT_OK" = false ] && [ -x "$ACME_BIN" ]; then
+              mkdir -p "$BUILD_DIR/.well-known/acme-challenge"
+              "$ACME_BIN" --set-default-ca --server letsencrypt || true
+              if "$ACME_BIN" --issue --server letsencrypt -d bianliangrensheng.cn -w "$BUILD_DIR" --keylength ec-256; then
+                "$ACME_BIN" --install-cert -d bianliangrensheng.cn --ecc \
+                  --fullchain-file "$CERT_FILE" \
+                  --key-file "$KEY_FILE" \
+                  --reloadcmd "cd '$APP_DIR' && docker compose exec -T openresty openresty -s reload"
+              else
+                echo "Let's Encrypt 申请失败，保留现有证书继续提供服务"
+              fi
+            fi
+
+            docker compose exec -T openresty openresty -s reload
+            curl -fsS --max-time 30 -I -H 'Host: bianliangrensheng.cn' http://127.0.0.1/ | sed -n '1p'
+            curl -kfsS --max-time 30 -I --resolve bianliangrensheng.cn:443:127.0.0.1 https://bianliangrensheng.cn/ | sed -n '1p'
+
+            if [ "$BLOG_EXISTS" = true ]; then
+              docker rm blog >/dev/null
+            fi
+
+            trap - EXIT
+            echo "OpenResty 已统一接管博客 80/443，博客容器已移除"
