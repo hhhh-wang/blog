@@ -140,20 +140,7 @@ jobs:
 
             MOUNT_LINE="            - /model/blog:/model/blog:ro"
             if ! grep -Fqx -- "$MOUNT_LINE" "$COMPOSE_FILE"; then
-              COMPOSE_TMP="$COMPOSE_FILE.tmp"
-              awk -v mount="$MOUNT_LINE" '
-                /\/etc\/localtime:\/etc\/localtime/ && !inserted {
-                  print mount
-                  inserted=1
-                }
-                { print }
-                END {
-                  if (!inserted) {
-                    exit 7
-                  }
-                }
-              ' "$COMPOSE_FILE" > "$COMPOSE_TMP"
-              mv "$COMPOSE_TMP" "$COMPOSE_FILE"
+              sed -i '/\/etc\/localtime:\/etc\/localtime/i\            - /model/blog:/model/blog:ro' "$COMPOSE_FILE"
             fi
 
             cat > "$WEBSITE_DIR/conf.d/blog.conf" <<'NGINX'
