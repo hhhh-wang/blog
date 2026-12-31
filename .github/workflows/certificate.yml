@@ -31,6 +31,7 @@ jobs:
             SSL_DIR="$APP_DIR/conf/ssl"
             COMPOSE_FILE="$APP_DIR/docker-compose.yml"
             CERTBOT_IMAGE="certbot/certbot:latest"
+            export BASE_DIR LETSENCRYPT_DIR CERTBOT_IMAGE
 
             test -f "$COMPOSE_FILE"
             test -d "$BASE_DIR/build"
