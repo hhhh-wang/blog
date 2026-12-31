@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
 
 APP_DIR="/model/1panel/apps/openresty/openresty"
 BASE_DIR="/model/blog"
@@ -14,6 +14,7 @@ mkdir -p "$LETSENCRYPT_DIR" "$SSL_DIR"
 
 docker pull "$CERTBOT_IMAGE"
 
+CERTBOT_RC=0
 if [ -f "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem" ]; then
   docker run --rm \
     -v "$LETSENCRYPT_DIR:/etc/letsencrypt" \
@@ -23,6 +24,7 @@ if [ -f "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem" ]; then
     -w /var/www/blog/build \
     --non-interactive \
     --verbose
+  CERTBOT_RC=$?
 else
   docker run --rm \
     -v "$LETSENCRYPT_DIR:/etc/letsencrypt" \
@@ -37,6 +39,11 @@ else
     --no-eff-email \
     --non-interactive \
     --verbose
+  CERTBOT_RC=$?
+fi
+echo "certbot_rc=$CERTBOT_RC"
+if [ "$CERTBOT_RC" -ne 0 ]; then
+  exit "$CERTBOT_RC"
 fi
 
 test -s "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem"

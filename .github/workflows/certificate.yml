@@ -23,5 +23,5 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
           script_path: deploy/certificate.sh
-          script_stop: true
+          script_stop: false
           command_timeout: 15m
