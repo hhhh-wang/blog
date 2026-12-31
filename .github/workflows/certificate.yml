@@ -39,9 +39,9 @@ jobs:
 
             docker pull "$CERTBOT_IMAGE"
             if [ -f "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem" ]; then
-              sh -c 'docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" renew --webroot -w /var/www/blog/build --non-interactive --verbose; rc=$?; echo certbot_rc=$rc; exit 0'
+              if docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" renew --webroot -w /var/www/blog/build --non-interactive --verbose; then echo certbot_rc=0; else rc=$?; echo certbot_rc=$rc; fi
             else
-              sh -c 'docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" certonly --webroot -w /var/www/blog/build -d bianliangrensheng.cn -d www.bianliangrensheng.cn --email kun64855@gmail.com --agree-tos --no-eff-email --non-interactive --verbose; rc=$?; echo certbot_rc=$rc; exit 0'
+              if docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" certonly --webroot -w /var/www/blog/build -d bianliangrensheng.cn -d www.bianliangrensheng.cn --email kun64855@gmail.com --agree-tos --no-eff-email --non-interactive --verbose; then echo certbot_rc=0; else rc=$?; echo certbot_rc=$rc; fi
             fi
 
             test -s "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem"
