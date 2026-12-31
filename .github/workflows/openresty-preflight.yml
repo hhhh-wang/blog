@@ -123,7 +123,7 @@ jobs:
 
             cd "$APP_DIR"
             docker compose config >/dev/null
-            docker compose run --rm --no-deps --no-build openresty openresty -t
+            docker compose run --rm --no-deps openresty openresty -t
 
             BLOG_EXISTS=false
             if docker inspect blog >/dev/null 2>&1; then
