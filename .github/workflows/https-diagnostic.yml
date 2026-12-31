@@ -33,3 +33,14 @@ jobs:
             for path in /model/blog/build /model/blog /var/www/html; do
               if [ -d "$path" ]; then echo "directory=$path"; fi
             done
+            echo "--- identity ---"
+            id
+            if sudo -n true 2>/dev/null; then echo "sudo_nopasswd=yes"; else echo "sudo_nopasswd=no"; fi
+            echo "--- listening ---"
+            ss -lntp 2>/dev/null || true
+            echo "--- processes ---"
+            ps -ef | grep -E "[n]ginx|[o]penresty|[d]ocker-proxy" || true
+            echo "--- containers ---"
+            if command -v docker >/dev/null 2>&1; then docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Ports}}' || true; fi
+            echo "--- candidate files ---"
+            find /usr /opt /root /etc /model -maxdepth 6 -type f \( -name nginx -o -name openresty -o -name nginx.conf \) 2>/dev/null | head -80
