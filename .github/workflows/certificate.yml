@@ -37,19 +37,13 @@ jobs:
             mkdir -p "$LETSENCRYPT_DIR" "$SSL_DIR"
 
             docker pull "$CERTBOT_IMAGE"
-            CERTBOT_LOG="/tmp/bianliangrensheng-certbot.log"
+            CERTBOT_RC=0
             if [ -f "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem" ]; then
-              set +e
-              docker run --rm                 -v "$LETSENCRYPT_DIR:/etc/letsencrypt"                 -v "$BASE_DIR:/var/www/blog"                 "$CERTBOT_IMAGE" renew                 --webroot                 -w /var/www/blog/build                 --non-interactive                 --verbose > "$CERTBOT_LOG" 2>&1
-              CERTBOT_RC=$?
-              set -e
+              docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" renew --webroot -w /var/www/blog/build --non-interactive --verbose || CERTBOT_RC=$?
             else
-              set +e
-              docker run --rm                 -v "$LETSENCRYPT_DIR:/etc/letsencrypt"                 -v "$BASE_DIR:/var/www/blog"                 "$CERTBOT_IMAGE" certonly                 --webroot                 -w /var/www/blog/build                 -d bianliangrensheng.cn                 -d www.bianliangrensheng.cn                 --email kun64855@gmail.com                 --agree-tos                 --no-eff-email                 --non-interactive                 --verbose > "$CERTBOT_LOG" 2>&1
-              CERTBOT_RC=$?
-              set -e
+              docker run --rm -v "$LETSENCRYPT_DIR:/etc/letsencrypt" -v "$BASE_DIR:/var/www/blog" "$CERTBOT_IMAGE" certonly --webroot -w /var/www/blog/build -d bianliangrensheng.cn -d www.bianliangrensheng.cn --email kun64855@gmail.com --agree-tos --no-eff-email --non-interactive --verbose || CERTBOT_RC=$?
             fi
-            cat "$CERTBOT_LOG"
+            echo "certbot_rc=$CERTBOT_RC"
             test "$CERTBOT_RC" -eq 0
 
             test -s "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem"
