@@ -9,6 +9,8 @@ permissions:
 jobs:
   reconfigure:
     runs-on: ubuntu-latest
+    env:
+      SITE_CONFIG_B64: c2VydmVyIHsKICAgIGxpc3RlbiA4MDsKICAgIGxpc3RlbiBbOjpdOjgwOwogICAgc2VydmVyX25hbWUgYmlhbmxpYW5ncmVuc2hlbmcuY24gd3d3LmJpYW5saWFuZ3JlbnNoZW5nLmNuOwoKICAgIGxvY2F0aW9uIF5+IC8ud2VsbC1rbm93bi9hY21lLWNoYWxsZW5nZS8gewogICAgICAgIHJvb3QgL21vZGVsL2Jsb2cvYnVpbGQ7CiAgICAgICAgZGVmYXVsdF90eXBlIHRleHQvcGxhaW47CiAgICAgICAgdHJ5X2ZpbGVzICR1cmkgPTQwNDsKICAgIH0KCiAgICBsb2NhdGlvbiAvIHsKICAgICAgICByZXR1cm4gMzAxIGh0dHBzOi8vYmlhbmxpYW5ncmVuc2hlbmcuY24kcmVxdWVzdF91cmk7CiAgICB9Cn0KCnNlcnZlciB7CiAgICBsaXN0ZW4gNDQzIHNzbDsKICAgIGxpc3RlbiBbOjpdOjQ0MyBzc2w7CiAgICBzZXJ2ZXJfbmFtZSBiaWFubGlhbmdyZW5zaGVuZy5jbiB3d3cuYmlhbmxpYW5ncmVuc2hlbmcuY247CgogICAgcm9vdCAvbW9kZWwvYmxvZy9idWlsZDsKICAgIGluZGV4IGluZGV4Lmh0bWw7CgogICAgc3NsX2NlcnRpZmljYXRlIC91c3IvbG9jYWwvb3BlbnJlc3R5L25naW54L2NvbmYvc3NsL2Z1bGxjaGFpbi5wZW07CiAgICBzc2xfY2VydGlmaWNhdGVfa2V5IC91c3IvbG9jYWwvb3BlbnJlc3R5L25naW54L2NvbmYvc3NsL3ByaXZrZXkucGVtOwogICAgc3NsX3Byb3RvY29scyBUTFN2MS4yIFRMU3YxLjM7CiAgICBzc2xfc2Vzc2lvbl9jYWNoZSBzaGFyZWQ6U1NMOjEwbTsKICAgIHNzbF9zZXNzaW9uX3RpbWVvdXQgMTBtOwoKICAgIGFkZF9oZWFkZXIgU3RyaWN0LVRyYW5zcG9ydC1TZWN1cml0eSAibWF4LWFnZT0zMTUzNjAwMDsgaW5jbHVkZVN1YkRvbWFpbnMiIGFsd2F5czsKICAgIGFkZF9oZWFkZXIgWC1Db250ZW50LVR5cGUtT3B0aW9ucyAibm9zbmlmZiIgYWx3YXlzOwogICAgYWRkX2hlYWRlciBSZWZlcnJlci1Qb2xpY3kgInN0cmljdC1vcmlnaW4td2hlbi1jcm9zcy1vcmlnaW4iIGFsd2F5czsKICAgIGFkZF9oZWFkZXIgUGVybWlzc2lvbnMtUG9saWN5ICJnZW9sb2NhdGlvbj0oKSwgbWljcm9waG9uZT0oKSwgY2FtZXJhPSgpIiBhbHdheXM7CgogICAgbG9jYXRpb24gXn4gLy53ZWxsLWtub3duL2FjbWUtY2hhbGxlbmdlLyB7CiAgICAgICAgcm9vdCAvbW9kZWwvYmxvZy9idWlsZDsKICAgICAgICBkZWZhdWx0X3R5cGUgdGV4dC9wbGFpbjsKICAgICAgICB0cnlfZmlsZXMgJHVyaSA9NDA0OwogICAgfQoKICAgIGxvY2F0aW9uIH4qIC4oY3NzfGpzfG1hcHxwbmd8anBnfGpwZWd8Z2lmfHN2Z3xpY298d2VicHxhdmlmfHdvZmZ8d29mZjJ8dHRmfGVvdCkkIHsKICAgICAgICBleHBpcmVzIDdkOwogICAgICAgIGFkZF9oZWFkZXIgQ2FjaGUtQ29udHJvbCAicHVibGljLCBtYXgtYWdlPTYwNDgwMCwgaW1tdXRhYmxlIjsKICAgICAgICBhZGRfaGVhZGVyIFgtQ29udGVudC1UeXBlLU9wdGlvbnMgIm5vc25pZmYiIGFsd2F5czsKICAgICAgICB0cnlfZmlsZXMgJHVyaSA9NDA0OwogICAgfQoKICAgIGxvY2F0aW9uIC8gewogICAgICAgIHRyeV9maWxlcyAkdXJpICR1cmkvICR1cmkuaHRtbCAvNDA0Lmh0bWw7CiAgICB9Cn0K
     steps:
       - name: Configure OpenResty as the only blog entry
         uses: appleboy/ssh-action@v1.2.0
@@ -17,6 +19,7 @@ jobs:
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
+          envs: SITE_CONFIG_B64
           script_stop: true
           command_timeout: 15m
           script: |
@@ -56,61 +59,7 @@ jobs:
                   done
               fi
             done
-
-            cat > "$SITE_FILE" <<'NGINX'
-            server {
-                listen 80;
-                listen [::]:80;
-                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
-
-                location ^~ /.well-known/acme-challenge/ {
-                    root /model/blog/build;
-                    default_type text/plain;
-                    try_files $uri =404;
-                }
-
-                location / {
-                    return 301 https://bianliangrensheng.cn$request_uri;
-                }
-            }
-
-            server {
-                listen 443 ssl;
-                listen [::]:443 ssl;
-                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
-
-                root /model/blog/build;
-                index index.html;
-
-                ssl_certificate /usr/local/openresty/nginx/conf/ssl/fullchain.pem;
-                ssl_certificate_key /usr/local/openresty/nginx/conf/ssl/privkey.pem;
-                ssl_protocols TLSv1.2 TLSv1.3;
-                ssl_session_cache shared:SSL:10m;
-                ssl_session_timeout 10m;
-
-                add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-                add_header X-Content-Type-Options "nosniff" always;
-                add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-                add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
-
-                location ^~ /.well-known/acme-challenge/ {
-                    root /model/blog/build;
-                    default_type text/plain;
-                    try_files $uri =404;
-                }
-
-                location ~* \.(css|js|map|png|jpg|jpeg|gif|svg|ico|webp|avif|woff|woff2|ttf|eot)$ {
-                    expires 7d;
-                    add_header Cache-Control "public, max-age=604800, immutable";
-                    add_header X-Content-Type-Options "nosniff" always;
-                    try_files $uri =404;
-                }
-
-                location / {
-                    try_files $uri $uri/ $uri.html /404.html;
-                }
-            }
-            NGINX
+            printf '%s' "$SITE_CONFIG_B64" | base64 -d > "$SITE_FILE"
 
             cd "$APP_DIR"
             docker compose config >/dev/null
