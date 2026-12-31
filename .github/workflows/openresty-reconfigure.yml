@@ -1,0 +1,136 @@
+name: Reconfigure OpenResty blog entry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reconfigure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure OpenResty as the only blog entry
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script_stop: true
+          command_timeout: 15m
+          script: |
+            set -eu
+
+            APP_DIR="/model/1panel/apps/openresty/openresty"
+            BASE_DIR="/model/blog"
+            COMPOSE_FILE="$APP_DIR/docker-compose.yml"
+            SITE_FILE="$APP_DIR/conf/http.d/50-bianliangrensheng.cn.conf"
+            STAMP="$(date +%Y%m%d%H%M%S)"
+            BACKUP_DIR="$APP_DIR/backup/blog-openresty-$STAMP"
+
+            test -f "$COMPOSE_FILE"
+            test -d "$BASE_DIR/build"
+            mkdir -p "$APP_DIR/conf/http.d" "$APP_DIR/backup" "$BACKUP_DIR"
+            cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
+            cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
+            cp -f "$SITE_FILE" "$BACKUP_DIR/$(basename "$SITE_FILE")" 2>/dev/null || true
+
+            sed -i '/1pwaf\/init.lua/d' "$APP_DIR/conf/nginx.conf"
+            sed -i 's#image: 1panel/openresty:[^ ]*#image: openresty/openresty:latest#' "$COMPOSE_FILE"
+            if ! grep -Fq -- '/model/blog:/model/blog:ro' "$COMPOSE_FILE"; then
+              sed -i '/\/etc\/localtime:\/etc\/localtime/i\            - /model/blog:/model/blog:ro' "$COMPOSE_FILE"
+            fi
+
+            for CONF_DIR in "$APP_DIR/conf/http.d" "$APP_DIR/conf.d"; do
+              if [ -d "$CONF_DIR" ]; then
+                find "$CONF_DIR" -maxdepth 1 -type f -name '*.conf' -print0 |
+                  while IFS= read -r -d '' conf; do
+                    if [ "$conf" = "$SITE_FILE" ]; then
+                      continue
+                    fi
+                    if grep -Eiq 'bianliangrensheng\.cn|/model/blog' "$conf"; then
+                      cp "$conf" "$BACKUP_DIR/$(basename "$conf")"
+                      rm -f "$conf"
+                    fi
+                  done
+              fi
+            done
+
+            cat > "$SITE_FILE" <<'NGINX'
+            server {
+                listen 80;
+                listen [::]:80;
+                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
+
+                location ^~ /.well-known/acme-challenge/ {
+                    root /model/blog/build;
+                    default_type text/plain;
+                    try_files $uri =404;
+                }
+
+                location / {
+                    return 301 https://bianliangrensheng.cn$request_uri;
+                }
+            }
+
+            server {
+                listen 443 ssl;
+                listen [::]:443 ssl;
+                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
+
+                root /model/blog/build;
+                index index.html;
+
+                ssl_certificate /usr/local/openresty/nginx/conf/ssl/fullchain.pem;
+                ssl_certificate_key /usr/local/openresty/nginx/conf/ssl/privkey.pem;
+                ssl_protocols TLSv1.2 TLSv1.3;
+                ssl_session_cache shared:SSL:10m;
+                ssl_session_timeout 10m;
+
+                add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+                add_header X-Content-Type-Options "nosniff" always;
+                add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+                add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+                location ^~ /.well-known/acme-challenge/ {
+                    root /model/blog/build;
+                    default_type text/plain;
+                    try_files $uri =404;
+                }
+
+                location ~* \.(css|js|map|png|jpg|jpeg|gif|svg|ico|webp|avif|woff|woff2|ttf|eot)$ {
+                    expires 7d;
+                    add_header Cache-Control "public, max-age=604800, immutable";
+                    add_header X-Content-Type-Options "nosniff" always;
+                    try_files $uri =404;
+                }
+
+                location / {
+                    try_files $uri $uri/ $uri.html /404.html;
+                }
+            }
+            NGINX
+
+            cd "$APP_DIR"
+            docker compose config >/dev/null
+            docker compose run --rm --no-deps openresty openresty -t
+
+            if docker inspect blog >/dev/null 2>&1; then
+              docker update --restart=no blog >/dev/null
+              docker rm -f blog >/dev/null 2>&1 || true
+            fi
+
+            docker compose up -d --force-recreate --no-build
+            docker compose exec -T openresty openresty -t
+            docker compose exec -T openresty openresty -s reload
+
+            HTTP_STATUS="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' -H 'Host: bianliangrensheng.cn' http://127.0.0.1/)"
+            HTTPS_STATUS="$(curl -ksS --max-time 30 -o /dev/null -w '%{http_code}' --resolve bianliangrensheng.cn:443:127.0.0.1 https://bianliangrensheng.cn/)"
+            test "$HTTP_STATUS" = "301"
+            test "$HTTPS_STATUS" = "200"
+            if docker ps --format '{{.Names}}' | grep -Fxq blog; then
+              echo "博客容器仍在运行" >&2
+              exit 1
+            fi
+            echo "OpenResty 已统一接管博客请求，HTTP=$HTTP_STATUS HTTPS=$HTTPS_STATUS"
