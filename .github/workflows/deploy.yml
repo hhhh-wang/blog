@@ -59,7 +59,9 @@ jobs:
           SERVER_PORT: ${{ secrets.SERVER_PORT }}
         run: |
           set -eu
-          scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -P "$SERVER_PORT" blog-build.tar.gz "$SERVER_USERNAME@$SERVER_HOST:/model/blog/blog-build.tar.gz"
+          SSH_OPTIONS="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+          timeout 15m ssh $SSH_OPTIONS -p "$SERVER_PORT" "$SERVER_USERNAME@$SERVER_HOST" "printf ssh_ok"
+          timeout 15m ssh $SSH_OPTIONS -p "$SERVER_PORT" "$SERVER_USERNAME@$SERVER_HOST" "cat > /model/blog/blog-build.tar.gz" < blog-build.tar.gz
 
       - name: Activate OpenResty release
         uses: appleboy/ssh-action@v1.2.0
