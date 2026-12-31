@@ -1,13 +1,13 @@
-name: OpenResty server migration
+name: OpenResty migration process check
 
 on:
   workflow_dispatch:
 
 jobs:
-  migrate:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Move blog traffic to OpenResty
+      - name: Inspect certificate process
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -15,170 +15,15 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
           script_stop: true
-          command_timeout: 15m
+          command_timeout: 10m
           script: |
             set -eu
-
-            APP_DIR="/model/1panel/apps/openresty/openresty"
-            BASE_DIR="/model/blog"
-            BUILD_DIR="$BASE_DIR/build"
-            COMPOSE_FILE="$APP_DIR/docker-compose.yml"
-            CERT_FILE="$APP_DIR/conf/ssl/fullchain.pem"
-            KEY_FILE="$APP_DIR/conf/ssl/privkey.pem"
-
-            test -s "$BUILD_DIR/index.html"
-            test -f "$COMPOSE_FILE"
-            test -f "$CERT_FILE"
-            test -f "$KEY_FILE"
-
-            WEBSITE_DIR=""
-            if [ -f "$APP_DIR/.env" ]; then
-              WEBSITE_DIR="$(sed -n 's/^WEBSITE_DIR=//p' "$APP_DIR/.env" | tail -n 1 | sed 's/^"//; s/"$//')"
-            fi
-            if [ -z "$WEBSITE_DIR" ]; then
-              WEBSITE_DIR="/model/1panel/www"
-            fi
-
-            mkdir -p "$WEBSITE_DIR/conf.d" "$APP_DIR/backup"
-            STAMP="$(date +%Y%m%d%H%M%S)"
-            BACKUP_DIR="$APP_DIR/backup/blog-openresty-$STAMP"
-            mkdir -p "$BACKUP_DIR"
-            cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
-            cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
-            sed -i '/1pwaf/d' "$APP_DIR/conf/nginx.conf"
-            find "$WEBSITE_DIR/conf.d" -maxdepth 1 -type f -name '*bianliangrensheng*' -exec cp {} "$BACKUP_DIR/" \; 2>/dev/null || true
-
-            TARGET_CONFIG="$WEBSITE_DIR/conf.d/50-bianliangrensheng.cn.conf"
-            for config in "$WEBSITE_DIR"/conf.d/*.conf; do
-              if [ -f "$config" ] && [ "$config" != "$TARGET_CONFIG" ] && grep -q 'bianliangrensheng.cn' "$config"; then
-                mv "$config" "$BACKUP_DIR/"
-              fi
-            done
-
-            if grep -Fq '/model/blog/build:/model/blog/build:ro' "$COMPOSE_FILE"; then
-              sed -i '\|/model/blog/build:/model/blog/build:ro|d' "$COMPOSE_FILE"
-            fi
-
-            MOUNT_LINE="            - /model/blog:/model/blog:ro"
-            if ! grep -Fqx -- "$MOUNT_LINE" "$COMPOSE_FILE"; then
-              sed -i '/\/etc\/localtime:\/etc\/localtime/i\            - /model/blog:/model/blog:ro' "$COMPOSE_FILE"
-            fi
-
-            cat > "$TARGET_CONFIG" <<'NGINX'
-            server {
-                listen 80;
-                listen [::]:80;
-                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
-
-                location ^~ /.well-known/acme-challenge/ {
-                    root /model/blog/build;
-                    default_type text/plain;
-                    try_files $uri =404;
-                }
-
-                location / {
-                    return 301 https://bianliangrensheng.cn$request_uri;
-                }
-            }
-
-            server {
-                listen 443 ssl http2;
-                listen [::]:443 ssl http2;
-                server_name bianliangrensheng.cn www.bianliangrensheng.cn;
-
-                root /model/blog/build;
-                index index.html;
-
-                ssl_certificate /usr/local/openresty/nginx/conf/ssl/fullchain.pem;
-                ssl_certificate_key /usr/local/openresty/nginx/conf/ssl/privkey.pem;
-                ssl_protocols TLSv1.2 TLSv1.3;
-                ssl_session_cache shared:SSL:10m;
-                ssl_session_timeout 10m;
-
-                add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-                add_header X-Content-Type-Options "nosniff" always;
-                add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-                add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
-
-                location ^~ /.well-known/acme-challenge/ {
-                    root /model/blog/build;
-                    default_type text/plain;
-                    try_files $uri =404;
-                }
-
-                location ~* \.(css|js|map|png|jpg|jpeg|gif|svg|ico|webp|avif|woff|woff2|ttf|eot)$ {
-                    expires 7d;
-                    add_header Cache-Control "public, max-age=604800, immutable";
-                    add_header X-Content-Type-Options "nosniff" always;
-                    try_files $uri =404;
-                }
-
-                location / {
-                    try_files $uri $uri/ $uri.html /404.html;
-                }
-            }
-            NGINX
-
-            sed -i '/^        build:/,/^        container_name:/ { /^        container_name:/!d; }' "$COMPOSE_FILE"
-            sed -i 's#image: 1panel/openresty:[^ ]*#image: openresty/openresty:latest#' "$COMPOSE_FILE"
-
-            cd "$APP_DIR"
-            docker compose config >/dev/null
-            docker compose run --rm --no-deps openresty openresty -t
-
-            BLOG_EXISTS=false
-            if docker inspect blog >/dev/null 2>&1; then
-              BLOG_EXISTS=true
-              docker update --restart=no blog >/dev/null
-              docker stop blog >/dev/null
-            fi
-
-            rollback() {
-              docker compose down >/dev/null 2>&1 || true
-              if [ "$BLOG_EXISTS" = true ] && ! docker ps --format '{{.Names}}' | grep -Fxq blog; then
-                docker start blog >/dev/null 2>&1 || true
-              fi
-            }
-            trap 'status=$?; if [ "$status" -ne 0 ]; then rollback; fi; exit "$status"' EXIT
-
-            docker compose up -d --no-build
-            docker compose exec -T openresty openresty -t
-
-            ACME_HOME="/root/.acme.sh"
-            if [ ! -x "$ACME_HOME/acme.sh" ]; then
-              if curl -fsSL https://get.acme.sh | sh -s email=kun64855@gmail.com; then
-                :
-              else
-                echo "acme.sh 安装失败，保留现有证书继续提供服务"
-              fi
-            fi
-
-            ACME_BIN="$ACME_HOME/acme.sh"
-            CERT_OK=false
-            if openssl x509 -in "$CERT_FILE" -noout -subject -checkend 2592000 2>/dev/null | grep -q "CN = bianliangrensheng.cn"; then
-              CERT_OK=true
-            fi
-
-            if [ "$CERT_OK" = false ] && [ -x "$ACME_BIN" ]; then
-              mkdir -p "$BUILD_DIR/.well-known/acme-challenge"
-              "$ACME_BIN" --set-default-ca --server letsencrypt || true
-              if "$ACME_BIN" --issue --server letsencrypt -d bianliangrensheng.cn -w "$BUILD_DIR" --keylength ec-256; then
-                "$ACME_BIN" --install-cert -d bianliangrensheng.cn --ecc \
-                  --fullchain-file "$CERT_FILE" \
-                  --key-file "$KEY_FILE" \
-                  --reloadcmd "cd '$APP_DIR' && docker compose exec -T openresty openresty -s reload"
-              else
-                echo "Let's Encrypt 申请失败，保留现有证书继续提供服务"
-              fi
-            fi
-
-            docker compose exec -T openresty openresty -s reload
-            curl -fsS --max-time 30 -I -H 'Host: bianliangrensheng.cn' http://127.0.0.1/ | sed -n '1p'
-            curl -kfsS --max-time 30 -I --resolve bianliangrensheng.cn:443:127.0.0.1 https://bianliangrensheng.cn/ | sed -n '1p'
-
-            if [ "$BLOG_EXISTS" = true ]; then
-              docker rm blog >/dev/null
-            fi
-
-            trap - EXIT
-            echo "OpenResty migration complete"
+            echo "--- process tree ---"
+            ps -ef | grep -E "[a]cme|[c]url|[o]penresty|[d]ocker compose|[b]ash -c" || true
+            echo "--- ports ---"
+            ss -lntp | grep -E ':(80|443)\b' || true
+            echo "--- certificate ---"
+            openssl x509 -in /model/1panel/apps/openresty/openresty/conf/ssl/fullchain.pem -noout -subject -issuer -dates 2>/dev/null || true
+            echo "--- acme files ---"
+            ls -la /root/.acme.sh 2>/dev/null | tail -30 || true
+            find /root/.acme.sh -maxdepth 2 -type f -name '*.log' -print -exec tail -40 {} \; 2>/dev/null || true
