@@ -1,5 +1,4 @@
 ---
-id: 1012
 slug: uniapp-horizontal-date-selector
 title: uniapp选中日期移动到中间
 authors: [bianliang]

@@ -1,5 +1,4 @@
 ---
-id: 1028
 slug: use-hbuilderx-ucharts-component
 title: 使用Hbuilder X如何用u-charts
 authors: bianliang

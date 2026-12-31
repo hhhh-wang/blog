@@ -1,5 +1,4 @@
 ---
-id: 1010
 slug: what-is-seo-guide
 title: SEO完全指南：从入门到精通的搜索引擎优化指南
 authors: [bianliang]

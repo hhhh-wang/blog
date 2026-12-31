@@ -1,5 +1,4 @@
 ---
-id: 1023
 slug: cursor-tips-tricks
 title: Cursor实用小技巧：提升你的编程效率
 authors: bianliang

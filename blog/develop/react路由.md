@@ -1,5 +1,4 @@
 ---
-id: 1029
 slug: react-router-v6-guide
 title: React Router 6 详解：现代前端路由
 authors: bianliang

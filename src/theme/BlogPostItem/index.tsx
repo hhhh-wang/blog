@@ -9,7 +9,7 @@ import BlogPostItemHeader from '@theme/BlogPostItem/Header'
 // apply a bottom margin in list view
 function useContainerClassName() {
   const { isBlogPostPage } = useBlogPost()
-  return !isBlogPostPage ? 'group/blog rounded-md mt-0 bg-blog mb-8 shadow-blog' : ''
+  return cn('blogItemSurface', !isBlogPostPage ? 'group/blog mt-0 mb-8' : '')
 }
 
 export default function BlogPostItem({ children, className }: Props): JSX.Element {

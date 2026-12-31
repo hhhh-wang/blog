@@ -6,6 +6,14 @@
   font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
 }
 
+.studyRoomContainer > h1 {
+  margin-bottom: 34px;
+  color: var(--ifm-heading-color);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
 /* 主要内容区布局 */
 .mainContent {
   display: grid;
@@ -20,9 +28,10 @@
 .tasksSection,
 .historySection,
 .infoSection {
-  background-color: var(--ifm-card-background-color);
-  border-radius: var(--ifm-card-border-radius);
-  box-shadow: var(--ifm-global-shadow-lw);
+  background: var(--site-surface);
+  border: 1px solid var(--site-glass-border);
+  border-radius: 20px;
+  box-shadow: var(--site-shadow-soft);
   padding: 24px;
   transition: all 0.3s ease;
 }
@@ -46,7 +55,7 @@
 
 /* 番茄钟区域 */
 .timerSection {
-  background: var(--ifm-color-primary);
+  background: linear-gradient(145deg, #1d4ed8, #2563eb 55%, #0ea5e9);
   color: white;
   grid-column: 2;
   grid-row: 1;
@@ -72,6 +81,7 @@
   font-size: 1.8rem;
   margin-bottom: 12px;
   font-weight: 500;
+  color: #fff;
 }
 
 .timerCircle {
@@ -184,8 +194,8 @@
 }
 
 .breakButton {
-  background-color: rgba(255, 255, 255, 0.8);
-  color: var(--ifm-color-info);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #0f7490;
 }
 
 .breakButton:hover {
@@ -537,14 +547,24 @@
 
 /* 响应式调整 */
 @media (max-width: 768px) {
+  .studyRoomContainer {
+    width: 100%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+  }
+
   .mainContent {
     grid-template-columns: 1fr;
+    min-width: 0;
   }
   
   .timerSection,
   .settingsSection,
   .tasksSection {
     grid-column: 1;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   
   .settingsSection {
@@ -557,6 +577,21 @@
   
   .tasksSection {
     grid-row: 3;
+  }
+
+  .timerStats,
+  .timerControls,
+  .progressIndicator {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .timerButton {
+    min-width: 0;
+    flex: 1 1 140px;
+    padding-inline: 14px;
   }
 }
 

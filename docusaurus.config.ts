@@ -1,7 +1,6 @@
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
 import { themes } from 'prism-react-renderer'
-import social from './data/social'
 import type { GiscusConfig } from './src/components/Comment'
 
 // 读取 .env（本地开发）；CI 环境请直接设置 DEEPSEEK_API_KEY 环境变量
@@ -13,6 +12,21 @@ try {
 
 const beian = '湘ICP备2025099656号-2'
 const beian1 = '湘公网安备43310002000135号'
+
+const pwaPlugin = process.env.NODE_ENV === 'production' && process.env.DOCUSAURUS_ENABLE_PWA === 'true' ? [
+  [
+    '@docusaurus/plugin-pwa',
+    {
+      debug: false,
+      offlineModeActivationStrategies: ['appInstalled', 'standalone', 'queryString'],
+      pwaHead: [
+        { tagName: 'link', rel: 'icon', href: '/img/logo.webp' },
+        { tagName: 'link', rel: 'manifest', href: '/manifest.json' },
+        { tagName: 'meta', name: 'theme-color', content: '#12affa' },
+      ],
+    },
+  ],
+] as const : []
 
 const config: Config = {
   title: '变量人生',
@@ -28,7 +42,8 @@ const config: Config = {
         '这里是一片探索技术的乐园，记录着开发者的成长足迹。作为一个技术分享平台，网站采用现代化的 Docusaurus 框架打造，致力于为读者提供高质量的编程经验和项目实践心得。',
     deepseekApiKey: process.env.DEEPSEEK_API_KEY ?? '',
     indexNow: {
-      key: '78510668c3f04067a1358f3df2f70dd2'
+      key: '78510668c3f04067a1358f3df2f70dd2',
+      enabled: false,
     },
       // 博客分类配置（icon/color 供分类页展示使用）
     blogCategories: {
@@ -119,7 +134,7 @@ const config: Config = {
         },
         { label: '项目', position: 'right', to: 'project' },
         { label: '轻卡记-下载', position: 'right', to: 'qingka-download' },
-        { label: '临时邮箱', position: 'right', to: 'temp-mail' },
+        { label: 'AI 开发', position: 'right', to: 'ai-development' },
         { label: '自习室', position: 'right', to: 'focus-study-room' },
         { label: '友链', position: 'right', to: 'friends' },
         { label: '关于', position: 'right', to: 'about' },
@@ -230,21 +245,20 @@ const config: Config = {
     ],
   ],
   plugins: [
+    function suppressStaticAssetOutsideOutputWarning() {
+      return {
+        name: 'suppress-static-asset-outside-output-warning',
+        configureWebpack() {
+          return {
+            ignoreWarnings: [/Asset .* is written outside of output\.path/],
+          }
+        },
+      }
+    },
     'docusaurus-plugin-image-zoom',
     '@docusaurus/plugin-ideal-image',
     // ['docusaurus-plugin-baidu-tongji', { token: 'c9a3849aa75f9c4a4e65f846cd1a5155' }],
-    [
-      '@docusaurus/plugin-pwa',
-      {
-        debug: process.env.NODE_ENV === 'development',
-        offlineModeActivationStrategies: ['appInstalled', 'standalone', 'queryString'],
-        pwaHead: [
-          { tagName: 'link', rel: 'icon', href: '/img/logo.webp' },
-          { tagName: 'link', rel: 'manifest', href: '/manifest.json' },
-          { tagName: 'meta', name: 'theme-color', content: '#12affa' },
-        ],
-      },
-    ],
+    ...pwaPlugin,
     [
       'vercel-analytics',
       {

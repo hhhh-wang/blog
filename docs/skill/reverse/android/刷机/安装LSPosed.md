@@ -1,5 +1,4 @@
 ---
-id: install-lsposed
 slug: /install-lsposed
 title: 安装LSPosed
 date: 2021-12-09

@@ -55,7 +55,7 @@ export default function UserCard({ isNavbar = false }: { isNavbar?: boolean }) {
         <img className={styles.cardImg} src={logoLink} alt="logo" />
       </Link>
       <div>
-        <Link className={styles.name} href="about">
+        <Link className={styles.name} href="/about">
           {title}
         </Link>
       </div>

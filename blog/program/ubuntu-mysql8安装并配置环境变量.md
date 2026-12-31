@@ -1,5 +1,4 @@
 ---
-id: 1038
 slug: ubuntu-mysql8-installation-environment-setup
 title: Ubuntu MySQL8安装并配置环境变量：完整指南
 authors: bianliang

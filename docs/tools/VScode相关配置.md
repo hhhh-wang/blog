@@ -1,5 +1,4 @@
 ---
-id: vscode-config
 slug: /vscode-config
 title: VScode相关配置
 date: 2021-08-03

@@ -10,7 +10,7 @@ export default function BlogLayout(props: Props): JSX.Element {
 
   return (
     <Layout {...layoutProps}>
-      <div className="margin-vert--md container">
+      <div className="blogLayoutShell">
         <div className="row">
           <BlogSidebar sidebar={sidebar} />
           <main

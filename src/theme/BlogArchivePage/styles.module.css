@@ -99,7 +99,7 @@
   margin-left: -4px;
   border-radius: 50%;
   border: 1px solid var(--ifm-color-primary);
-  background-color: rgb(255 255 255);
+  background-color: var(--content-background);
   z-index: 1;
   transition-duration: 0.3s;
   transition-delay: 0s;
@@ -117,7 +117,7 @@
   margin-right: 0.5rem;
   width: 3rem;
   position: relative;
-  color: var(--hty-secondary-text-color);
+  color: var(--ifm-secondary-text-color);
 
   font-family: 'Source Code Pro', Consolas, Monaco, SFMono-Regular,
     'Ubuntu Mono', Menlo, monospace;
@@ -125,4 +125,37 @@
 
 .archiveItem a > span:hover {
   color: var(--ifm-color-primary);
+}
+
+@media (max-width: 640px) {
+  .archiveCount {
+    margin-top: -2rem;
+  }
+
+  .archiveYear {
+    align-items: center;
+  }
+
+  .archiveYearTitle {
+    font-size: 1.25rem;
+  }
+
+  .archiveItem a {
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+    padding: 0.35rem 0.5rem 0.35rem 1rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .archiveTime {
+    flex: 0 0 3rem;
+  }
+
+  .archiveItem a > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }

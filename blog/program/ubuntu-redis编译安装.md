@@ -1,5 +1,4 @@
 ---
-id: 1025
 slug: ubuntu-redis-compilation-installation
 title: Ubuntu Redis编译安装：从源码到生产环境的完整指南
 authors: bianliang

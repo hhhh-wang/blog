@@ -1,5 +1,4 @@
 ---
-id: prettier
 slug: /prettier
 title: prettier
 authors: kuizuo

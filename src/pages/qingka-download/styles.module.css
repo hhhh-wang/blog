@@ -25,6 +25,10 @@
   border-radius: 999px;
 }
 
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
 /* Hero 应用截图悬浮动效 */
 .heroImage {
   animation: qingka-float 6s ease-in-out infinite;

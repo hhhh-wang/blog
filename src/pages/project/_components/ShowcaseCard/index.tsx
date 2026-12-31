@@ -2,9 +2,12 @@ import Link from '@docusaurus/Link'
 import { Tags, type Project } from '@site/data/projects'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
+import { useState } from 'react'
 
 export default function ShowcaseCard({ project }: { project: Project }) {
   const linkUrl = project.ip || project.website
+  const [previewFailed, setPreviewFailed] = useState(false)
+  const [previewLoaded, setPreviewLoaded] = useState(false)
 
   return (
     <motion.article
@@ -16,12 +19,27 @@ export default function ShowcaseCard({ project }: { project: Project }) {
     >
       {project.preview && (
         <Link href={linkUrl} className="block overflow-hidden no-underline hover:no-underline">
-          <img
-            src={project.preview}
-            alt={project.title}
-            loading="lazy"
-            className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
-          />
+          <div className="relative flex h-44 w-full items-center justify-center overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-600 to-cyan-500 text-white">
+            <div className="relative z-0 flex flex-col items-center justify-center gap-2">
+              <Icon icon="ri:window-2-line" className="text-4xl opacity-90" />
+              <span className="px-6 text-center text-xs font-semibold uppercase tracking-[0.18em] opacity-90">
+                Project Preview
+              </span>
+            </div>
+            {!previewFailed && (
+            <img
+              src={project.preview}
+              alt={project.title}
+              loading="lazy"
+              onLoad={() => setPreviewLoaded(true)}
+              onError={() => {
+                setPreviewFailed(true)
+                setPreviewLoaded(false)
+              }}
+              className={`absolute inset-0 z-10 h-full w-full object-cover transition duration-500 group-hover:scale-105 ${previewLoaded ? 'opacity-100' : 'opacity-0'}`}
+            />
+            )}
+          </div>
         </Link>
       )}
       <div className="flex flex-1 flex-col gap-1.5 p-4">

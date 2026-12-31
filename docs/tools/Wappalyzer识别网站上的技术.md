@@ -1,5 +1,4 @@
 ---
-id: wappalyzer-recognize-technology
 slug: /wappalyzer-recognize-technology
 title: Wappalyzer识别网站上的技术
 date: 2021-07-20

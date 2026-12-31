@@ -1,5 +1,4 @@
 ---
-id: 1025
 slug: typescript-tutorial
 title: TypeScript基础教程：初学者友好教程
 authors: [bianliang]

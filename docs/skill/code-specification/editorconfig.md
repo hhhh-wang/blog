@@ -1,5 +1,4 @@
 ---
-id: editorconfig
 slug: /editorconfig
 title: editorconfig
 authors: kuizuo

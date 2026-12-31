@@ -1,5 +1,4 @@
 ---
-id: eslint
 slug: /eslint
 title: eslint
 authors: kuizuo

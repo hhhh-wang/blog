@@ -1,5 +1,4 @@
 ---
-id: 1004
 slug: github-actions-auto-vercel
 title: 使用 GitHub Actions 自动部署 Vercel 教程
 date: 2025-01-26

@@ -10,11 +10,9 @@ import { Section } from '../Section'
 
 const FEATURED_POSTS_COUNT = 5
 
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString)
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
+const formatDate = (dateValue: string | Date) => {
+  const dateString = typeof dateValue === 'string' ? dateValue : dateValue.toISOString()
+  return dateString.slice(0, 10)
 }
 
 // 归一化标签：插件数据里 tags 可能是字符串/对象/数组
@@ -33,13 +31,12 @@ function PostTags({ post }: { post: BlogPost }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {tags.map(tag => (
-        <Link
-          key={tag.permalink}
-          href={tag.permalink}
-          className="bg-blog-shade rounded-full px-2 py-0.5 text-xs text-secondary no-underline transition hover:no-underline hover:text-primary"
+        <span
+          key={tag.permalink ?? tag.label}
+          className="bg-blog-shade rounded-full px-2 py-0.5 text-xs text-secondary"
         >
           {tag.label}
-        </Link>
+        </span>
       ))}
     </div>
   )
@@ -78,26 +75,26 @@ function FeaturedCard({ post }: { post: BlogPost }) {
   const { metadata } = post
   return (
     <motion.article
-      className="bg-blog shadow-blog group h-full"
+      className="bg-blog shadow-blog group flex h-full flex-col"
       initial={{ y: 40, opacity: 0.001 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <Link href={metadata.permalink} className="flex h-full flex-col no-underline hover:no-underline">
+      <Link href={metadata.permalink} className="flex flex-1 flex-col no-underline hover:no-underline">
         <PostCover post={post} className="h-52 w-full md:h-64" />
         <div className="flex flex-1 flex-col gap-2 p-5">
           <h3 className="m-0 text-xl font-semibold transition group-hover:text-primary">{metadata.title}</h3>
           <p className="m-0 line-clamp-3 flex-1 text-sm leading-6 text-secondary">{metadata.description}</p>
-          <div className="flex items-center justify-between gap-2">
-            <PostTags post={post} />
-            <span className="flex items-center gap-1 text-xs text-secondary">
-              <Icon icon="ri:calendar-line" />
-              {formatDate(metadata.date)}
-            </span>
-          </div>
         </div>
       </Link>
+      <div className="flex items-center justify-between gap-2 px-5 pb-5">
+        <PostTags post={post} />
+        <span className="flex items-center gap-1 text-xs text-secondary">
+          <Icon icon="ri:calendar-line" />
+          {formatDate(metadata.date)}
+        </span>
+      </div>
     </motion.article>
   )
 }
@@ -106,22 +103,25 @@ function SmallCard({ post }: { post: BlogPost }) {
   const { metadata } = post
   return (
     <motion.article
-      className="bg-blog shadow-blog group h-full"
+      className="bg-blog shadow-blog group flex h-full flex-col"
       initial={{ y: 40, opacity: 0.001 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <Link href={metadata.permalink} className="flex h-full flex-col gap-2 p-4 no-underline hover:no-underline">
+      <Link href={metadata.permalink} className="flex flex-1 flex-col gap-2 p-4 no-underline hover:no-underline">
         <h4 className="m-0 line-clamp-2 text-base font-medium transition group-hover:text-primary">
           {metadata.title}
         </h4>
         <p className="m-0 line-clamp-2 flex-1 text-xs leading-5 text-secondary">{metadata.description}</p>
+      </Link>
+      <div className="flex items-center justify-between gap-2 px-4 pb-4">
+        <PostTags post={post} />
         <span className="flex items-center gap-1 text-xs text-secondary">
           <Icon icon="ri:calendar-line" />
           {formatDate(metadata.date)}
         </span>
-      </Link>
+      </div>
     </motion.article>
   )
 }

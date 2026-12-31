@@ -1,5 +1,4 @@
 ---
-id: 1033
 slug: springboot-validated-data-validation
 title: SpringBoot优雅的使用@Validated校验数据
 date: 2025-04-08

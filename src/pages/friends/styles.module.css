@@ -7,3 +7,170 @@
   padding: 0;
   margin: 0;
 }
+
+.friendsPage {
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  padding: 54px 18px 88px;
+  background: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.08), transparent 28rem);
+}
+
+.friendHeader {
+  max-width: 640px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--ifm-color-primary);
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.friendHeader h1 {
+  margin: 10px 0 8px;
+  color: var(--ifm-heading-color);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.friendHeader p {
+  margin: 0 auto 20px;
+  color: var(--ifm-secondary-text-color);
+}
+
+.applyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.applyButton:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.friendCardsSection {
+  margin: 0 0 34px;
+}
+
+.friendGridWrap,
+.siteInfoPanel {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.friendGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.friendCard {
+  display: flex;
+  align-items: center;
+  min-height: 118px;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--site-glass-border);
+  border-radius: 20px;
+  background: var(--site-surface);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.05);
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.friendCard:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  background: color-mix(in srgb, var(--site-surface-strong) 78%, var(--ifm-color-primary) 8%);
+  box-shadow: 0 22px 44px rgba(37, 99, 235, 0.1);
+  transform: translateY(-4px);
+}
+
+.friendAvatar {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 2px solid var(--ifm-color-primary-lighter);
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-100);
+  object-fit: cover;
+}
+
+.friendCopy {
+  min-width: 0;
+}
+
+.friendTitle {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.friendLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ifm-heading-color);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.friendLink span {
+  color: var(--ifm-color-primary);
+  font-size: 0.78em;
+}
+
+.friendCard p {
+  display: -webkit-box;
+  margin: 5px 0 0;
+  overflow: hidden;
+  color: var(--ifm-secondary-text-color);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.siteInfoPanel {
+  margin-top: 34px;
+}
+
+.siteInfo {
+  width: min(100%, 420px);
+  border: 1px solid var(--site-glass-border);
+  border-radius: 18px;
+  background: var(--site-surface);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.06);
+}
+
+@media (max-width: 920px) {
+  .friendGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .friendsPage {
+    padding: 36px 14px 64px;
+  }
+
+  .friendGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .friendCard {
+    min-height: 106px;
+  }
+}

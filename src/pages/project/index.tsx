@@ -44,12 +44,15 @@ function ShowcaseHeader() {
   const productCount = projects.filter(project => project.tags.includes('product')).length
 
   return (
-    <section className="text-center">
-      <h1 className="mb-2 text-3xl font-semibold">{TITLE}</h1>
-      <p className="mb-2 text-sm text-secondary">{DESCRIPTION}</p>
-      <p className="m-0 text-sm text-secondary">
-        共 {projects.length} 个项目 · {openSourceCount} 个开源 · {productCount} 个产品
-      </p>
+    <section className={styles.showcaseHeader}>
+      <span className={styles.eyebrow}>PROJECT SHOWCASE</span>
+      <h1>{TITLE}</h1>
+      <p>{DESCRIPTION}</p>
+      <div className={styles.showcaseStats}>
+        <span><strong>{projects.length}</strong>项目</span>
+        <span><strong>{openSourceCount}</strong>开源</span>
+        <span><strong>{productCount}</strong>产品</span>
+      </div>
     </section>
   )
 }
@@ -73,7 +76,7 @@ function ShowcaseCards() {
       <div className="container">
         {Object.entries(groupByProjects).map(([key, value]) => (
           <div key={key} className="mb-10">
-            <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+            <h2 className={styles.groupTitle}>
               {upperFirst(lang === 'en' ? key : projectTypeMap[key])}
               <span className={cn('rounded-full px-2 py-0.5 text-xs font-normal', styles.groupCount)}>{value.length}</span>
             </h2>

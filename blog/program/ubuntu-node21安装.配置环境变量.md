@@ -1,5 +1,4 @@
 ---
-id: 1024
 slug: ubuntu-node21-installation-environment-setup
 title: Ubuntu Node.js 21安装并配置环境变量：完整指南
 authors: bianliang

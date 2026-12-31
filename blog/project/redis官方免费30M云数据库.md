@@ -1,5 +1,4 @@
 ---
-id: 1029
 slug: redis-free-cloud-database
 title: Redis官方免费30M云数据库使用教程
 authors: bianliang

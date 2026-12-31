@@ -1,5 +1,4 @@
 ---
-id: github-actions-example
 slug: github-actions-example
 title: github actions示例
 date: 2021-10-01

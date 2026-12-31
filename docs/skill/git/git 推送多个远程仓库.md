@@ -1,5 +1,4 @@
 ---
-id: git-push-multiple-remote-repos
 slug: git-push
 title: git 推送多个远程仓库
 date: 2023-11-09

@@ -1,5 +1,4 @@
 ---
-id: 1005
 slug: github-actions-auto-cloud
 title: 使用 GitHub Actions 自动部署到云服务器
 date: 2025-01-27

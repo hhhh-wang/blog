@@ -1,5 +1,4 @@
 ---
-id: 1034
 slug: uniapp-vue3-uview-plus-guide
 title: UniApp Vue3中使用uView-Plus组件库完全指南
 authors: bianliang

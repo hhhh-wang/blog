@@ -1,5 +1,4 @@
 ---
-id: 1038
 slug: qingkaji-user-policy
 title: 轻卡记用户协议
 authors: bianliang

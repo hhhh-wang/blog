@@ -1,5 +1,4 @@
 ---
-id: 1044
 slug: uniapp-wechat-payment-launch-failure-solution
 title: UniApp微信支付调起失败问题解决：商户参数错误的排查与修复
 authors: [bianliang]

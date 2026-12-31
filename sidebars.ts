@@ -31,10 +31,10 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: { type: 'generated-index' },
           items: [
-            'skill/web/vue/vue-reactive-data-object',
-            'skill/web/vue/vue-reactive-data-array',
-            'skill/web/vue/vue-reactive-data-basic-type',
-            'skill/web/vue/pinia',
+            'skill/web/vue/Vue响应式数据之Object',
+            'skill/web/vue/Vue响应式数据之Array',
+            'skill/web/vue/Vue响应式数据之基本数据类型',
+            'skill/web/vue/Pinia',
           ],
         },
         {
@@ -126,12 +126,12 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: { type: 'generated-index' },
           items: [
-            'skill/programming-languages/go/go-environment-install',
-            'skill/programming-languages/go/go-json-usage',
-            'skill/programming-languages/go/go-send-http-request',
-            'skill/programming-languages/go/go-call-js',
-            'skill/programming-languages/go/go-concurrent',
-            'skill/programming-languages/go/try-gin-framework',
+            'skill/programming-languages/go/Go环境安装',
+            'skill/programming-languages/go/Go语言之json使用',
+            'skill/programming-languages/go/Go发送http请求',
+            'skill/programming-languages/go/Go调用js代码',
+            'skill/programming-languages/go/Go并发',
+            'skill/programming-languages/go/Gin框架初体验',
           ],
         },
       ],
@@ -155,10 +155,10 @@ const sidebars: SidebarsConfig = {
         id: 'skill/algorithm/algorithm-introduction',
       },
       items: [
-        'skill/algorithm/two-sum',
-        'skill/algorithm/three-sum',
-        'skill/algorithm/sliding-window',
-        'skill/algorithm/double-pointer',
+        'skill/algorithm/两数之和',
+        'skill/algorithm/三数之和',
+        'skill/algorithm/滑动窗口',
+        'skill/algorithm/双指针',
       ],
     },
     {
@@ -230,7 +230,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: {
             type: 'doc',
-            id: 'skill/database/mysql/mysql-note',
+            id: 'skill/database/mysql/index',
           },
           items: [
             {
@@ -244,7 +244,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: {
             type: 'doc',
-            id: 'skill/database/mongo/mongodb-note',
+            id: 'skill/database/mongo/index',
           },
           items: [
             {
@@ -258,7 +258,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: {
             type: 'doc',
-            id: 'skill/database/redis/redis-note',
+            id: 'skill/database/redis/index',
           },
           items: [
             {
@@ -272,7 +272,7 @@ const sidebars: SidebarsConfig = {
           type: 'category',
           link: {
             type: 'doc',
-            id: 'skill/database/elasticsearch/elasticsearch-note',
+            id: 'skill/database/elasticsearch/index',
           },
           items: [
             {
@@ -297,13 +297,13 @@ const sidebars: SidebarsConfig = {
   ],
   tools: [
     'tools/introduction',
-    'tools/everything-quick-search-local-files',
-    'tools/wappalyzer-recognize-technology',
-    'tools/windows-custom-right-click-menu',
-    'tools/vscode-config',
-    'tools/idea-config',
-    'tools/vite-plugin',
-    'tools/jetbrains-product-activation-method',
+    'tools/Everything快速搜索本地文件',
+    'tools/Wappalyzer识别网站上的技术',
+    'tools/Windows自定义右键菜单',
+    'tools/VScode相关配置',
+    'tools/IDEA基本配置',
+    'tools/Vite相关插件',
+    'tools/Jetbrains系列产品激活方法',
   ],
 }
 

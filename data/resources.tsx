@@ -592,7 +592,7 @@ export const resourceData: ResourceCategory[] = [
             {
                 name: 'Coolors',
                 desc: '创建调色板',
-                logo: 'img/resource/coolors.png',
+                logo: '/img/resource/coolors.png',
                 href: 'https://coolors.co/',
                 tags: ['Css'],
             },

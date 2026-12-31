@@ -1,5 +1,4 @@
 ---
-id: 1040
 slug: qingkaji-vip-policy
 title: 轻卡记会员服务协议
 authors: bianliang

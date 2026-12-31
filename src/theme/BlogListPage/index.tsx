@@ -16,10 +16,7 @@ import MyLayout from '../MyLayout'
 import BlogPostGridItems, { type PostCardData } from '../BlogPostGridItems'
 
 const formatDate = (dateString: string) => {
-  const date = new Date(dateString)
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
+  return dateString.slice(0, 10)
 }
 
 // 归一化标签：插件数据里 tags 可能是字符串/对象/数组
@@ -41,6 +38,7 @@ function normalizeFromItems(items: Props['items']): PostCardData[] {
       date: formatDate(date),
       tags: normalizeTags(tags),
       description,
+      image: frontMatter?.image,
       readingTime: readingTime != null ? Math.ceil(readingTime) : undefined,
       sticky: frontMatter?.sticky,
     }
@@ -58,6 +56,7 @@ function normalizeFromPluginPosts(posts): PostCardData[] {
         date: formatDate(m.date),
         tags: normalizeTags(m.tags),
         description: m.description,
+        image: m.frontMatter?.image,
         readingTime: m.readingTime != null ? Math.ceil(m.readingTime) : undefined,
         sticky: m.frontMatter?.sticky,
       }
@@ -71,7 +70,7 @@ function BlogListPageMetadata(props: Props): JSX.Element {
 
   return (
     <>
-      <PageMetadata title="Blog" description={blogDescription} />
+      <PageMetadata title="博客" description={blogDescription} />
       <SearchMetadata tag="blog_posts_list" />
     </>
   )
@@ -146,12 +145,13 @@ function BlogListPageContent(props: Props) {
         共 {blogData?.postNum ?? allPosts.length} 篇文章 · {categories.length} 个分类
       </p>
 
-      <div className="my-4 flex flex-wrap items-center justify-center gap-2">
+      <div className="blog-category-filters my-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
         <button
           type="button"
+          aria-pressed={activeCategory === 'all'}
           onClick={() => selectCategory('all')}
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border border-solid px-4 py-1.5 text-sm font-medium transition',
+            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-solid px-4 py-1.5 text-sm font-medium transition',
             activeCategory === 'all'
               ? 'border-transparent bg-primary text-white shadow-sm'
               : 'border-border text-secondary hover:border-primary/40 hover:text-primary',
@@ -165,10 +165,11 @@ function BlogListPageContent(props: Props) {
             <button
               key={category.key}
               type="button"
+              aria-pressed={isActive}
               onClick={() => selectCategory(category.key)}
               style={isActive ? { backgroundColor: category.color, borderColor: category.color } : undefined}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border border-solid px-4 py-1.5 text-sm font-medium transition',
+                'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-solid px-4 py-1.5 text-sm font-medium transition',
                 isActive
                   ? 'border-transparent text-white shadow-sm'
                   : 'border-border text-secondary hover:border-primary/40 hover:text-primary',

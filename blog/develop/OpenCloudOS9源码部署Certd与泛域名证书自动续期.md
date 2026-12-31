@@ -1,5 +1,4 @@
 ---
-id: 1045
 slug: certd-opencloudos9-source-deployment
 title: OpenCloudOS 9 源码部署 Certd 与泛域名证书自动续期
 date: 2026-08-05

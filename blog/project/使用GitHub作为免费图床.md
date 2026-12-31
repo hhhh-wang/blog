@@ -1,5 +1,4 @@
 ---
-id: 1000
 slug: use-github-trusteeship-images
 title: 使用GitHub搭建免费的图床教程
 date: 2025-01-17

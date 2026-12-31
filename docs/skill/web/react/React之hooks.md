@@ -1,5 +1,4 @@
 ---
-id: react-hooks
 slug: /react-hooks
 title: React之hooks
 date: 2022-09-07

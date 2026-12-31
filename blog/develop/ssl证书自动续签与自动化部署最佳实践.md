@@ -1,5 +1,4 @@
 ---
-id: 1008
 slug: https-cert-auto-renew
 title: SSL证书自动续签与部署的完全解决方案
 date: 2025-02-08

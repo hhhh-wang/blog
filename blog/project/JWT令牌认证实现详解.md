@@ -1,5 +1,4 @@
 ---
-id: 1022
 slug: jwt-authentication-implementation-guide
 title: JWT令牌认证实现详解：从原理到实战
 authors: bianliang

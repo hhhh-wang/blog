@@ -14,11 +14,11 @@
   font-family: var(--ifm-heading-font-family);
 
   color: var(--ifm-text-color);
+}
 
-  &:hover {
-    color: var(--ifm-link-color);
-    text-decoration: none;
-  }
+.sidebarItemTitle:hover {
+  color: var(--ifm-link-color);
+  text-decoration: none;
 }
 
 .sidebarItemList {
@@ -78,9 +78,9 @@ html[data-theme='dark'] {
   cursor: pointer;
 
   background-color: var(--back-btn-bg-color);
+}
 
-  &:hover {
-    color: var(--ifm-link-color);
-    background-color: var(--back-btn-bg-color-hover);
-  }
+.backButton:hover {
+  color: var(--ifm-link-color);
+  background-color: var(--back-btn-bg-color-hover);
 }

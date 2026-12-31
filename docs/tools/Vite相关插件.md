@@ -1,5 +1,4 @@
 ---
-id: vite-plugin
 slug: /vite-plugin
 title: Vite相关插件
 date: 2022-04-10

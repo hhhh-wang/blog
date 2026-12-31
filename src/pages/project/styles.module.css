@@ -4,10 +4,110 @@
   gap: 20px;
 }
 
+.showcaseHeader {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--ifm-color-primary);
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.showcaseHeader h1 {
+  margin: 0;
+  color: var(--ifm-heading-color);
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+.showcaseHeader p {
+  max-width: 650px;
+  margin: 16px auto 24px;
+  color: var(--ifm-secondary-text-color);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.showcaseStats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.showcaseStats span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 9px 13px;
+  border: 1px solid var(--site-glass-border);
+  border-radius: 999px;
+  background: var(--site-surface);
+  color: var(--ifm-secondary-text-color);
+  font-size: 0.75rem;
+}
+
+.showcaseStats strong {
+  color: var(--ifm-heading-color);
+  font-size: 1rem;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--site-glass-border);
+  color: var(--ifm-heading-color);
+  font-size: 1.06rem;
+}
+
+@media (max-width: 640px) {
+  .showcaseHeader {
+    margin-bottom: 30px;
+  }
+
+  .showcaseHeader h1 {
+    font-size: 2.8rem;
+  }
+
+  .showcaseHeader p {
+    font-size: 0.9rem;
+  }
+}
+
 .groupCount {
   background: var(--ifm-color-emphasis-200);
   color: var(--ifm-color-emphasis-700);
   line-height: 1.4;
+}
+
+.showcaseList :global(article) {
+  border-color: var(--site-glass-border);
+  border-radius: 20px;
+  background: var(--blog-item-background-color);
+  box-shadow: var(--blog-item-shadow);
+}
+
+.showcaseList :global(article img) {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+}
+
+.showcaseList :global(article > div:last-child) {
+  min-height: 48px;
+  align-items: center;
+  background: color-mix(in srgb, var(--site-surface) 72%, transparent);
 }
 
 html[data-theme='dark'] .groupCount {

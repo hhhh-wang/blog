@@ -1,5 +1,4 @@
 ---
-id: 1030
 slug: preventing-file-handle-java-web-applications
 title: 预防Java Web应用中的文件句柄泄露：解决"Cannot delete tmp file"异常
 authors: bianliang

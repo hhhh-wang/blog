@@ -1,5 +1,4 @@
 ---
-id: 1039
 slug: qingkaji-privacy-policy
 title: 轻卡记隐私协议
 authors: bianliang

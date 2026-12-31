@@ -1,5 +1,4 @@
 ---
-id: 1026
 slug: react-basic
 title: React基础：核心概念与高级特性全解析
 authors: [bianliang]

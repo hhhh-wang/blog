@@ -12,6 +12,8 @@ async function blogPluginEnhanced(context, options) {
   // 从配置中获取 IndexNow 设置
   const indexNowConfig = siteConfig.customFields?.indexNow || {};
   const host = new URL(siteUrl).hostname;
+  const shouldSubmitToIndexNow =
+    indexNowConfig.enabled === true || process.env.INDEXNOW_SUBMIT === 'true';
 
   return {
     ...blogPluginInstance,
@@ -72,7 +74,7 @@ async function blogPluginEnhanced(context, options) {
       }).filter(Boolean); // 过滤掉 null 值
 
       // 如果有有效的 URL 且配置了 IndexNow key 才提交
-      if (urlList.length > 0 && indexNowConfig.key) {
+      if (urlList.length > 0 && indexNowConfig.key && shouldSubmitToIndexNow) {
         try {
           await submitToIndexNow(urlList, {
             host,
@@ -82,13 +84,8 @@ async function blogPluginEnhanced(context, options) {
         } catch (error) {
           console.error('Failed to submit URLs to IndexNow:', error.response?.data || error.message);
         }
-      } else {
-        if (!indexNowConfig.key) {
-          console.warn('IndexNow key not configured in docusaurus.config.ts');
-        }
-        if (urlList.length === 0) {
-          console.warn('No valid URLs found to submit to IndexNow');
-        }
+      } else if (urlList.length === 0) {
+        console.warn('No valid URLs found to submit to IndexNow');
       }
     },
   }

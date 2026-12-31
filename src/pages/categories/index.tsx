@@ -155,11 +155,16 @@ export default function BlogCategoriesPage(): JSX.Element {
       <PageMetadata title={TITLE} description={DESCRIPTION} />
       <MyLayout>
         <div className={styles.categoriesContainer}>
-          <h1 className={styles.pageTitle}>{TITLE}</h1>
-          <p className={styles.description}>{DESCRIPTION}</p>
+          <div className={styles.pageIntro}>
+            <span className={styles.eyebrow}>BROWSE BY TOPIC</span>
+            <h1 className={styles.pageTitle}>{TITLE}</h1>
+            <p className={styles.description}>{DESCRIPTION}</p>
+          </div>
 
-          <div className={styles.statsContainer}>
-            当前共有 {totalCount} 篇文章，分为 {categoryKeys.length} 个分类
+          <div className={styles.statsGrid}>
+            <div className={styles.statCard}><strong>{totalCount}</strong><span>篇文章</span></div>
+            <div className={styles.statCard}><strong>{categoryKeys.length}</strong><span>个分类</span></div>
+            <div className={styles.statCard}><strong>{activePosts.length}</strong><span>当前分类</span></div>
           </div>
 
           <div className={styles.categoryGrid}>
@@ -169,6 +174,7 @@ export default function BlogCategoriesPage(): JSX.Element {
                 <button
                   key={categoryKey}
                   type="button"
+                  aria-pressed={isActive}
                   className={cn(styles.categoryCard, isActive && styles.active)}
                   style={{
                     '--cat-color': category.color,

@@ -1,5 +1,4 @@
 ---
-id: 1042
 slug: use-github-trusteeship-images
 title: 使用GiHub作为图床
 authors: bianliang

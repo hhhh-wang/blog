@@ -1,5 +1,4 @@
 ---
-id: 1021
 slug: linkedin-usage-tips-for-asia
 title: 领英(LinkedIn)使用：亚洲地区防封号技巧
 authors: bianliang

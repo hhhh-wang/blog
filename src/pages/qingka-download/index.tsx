@@ -42,6 +42,40 @@ const FAQS = [
   },
 ]
 
+function AppImage({
+  src,
+  alt,
+  className,
+  wrapperClassName,
+  icon = 'ri:image-line',
+}: {
+  src: string
+  alt: string
+  className: string
+  wrapperClassName: string
+  icon?: string
+}) {
+  const [failed, setFailed] = React.useState(false)
+
+  return (
+    <div className={`relative overflow-hidden bg-gradient-to-br from-green-500/12 via-cyan-500/10 to-blue-500/12 ${wrapperClassName}`}>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-green-600/75 dark:text-green-400/75">
+        <Icon icon={icon} width={30} />
+        <span className="text-xs font-medium">{alt}</span>
+      </div>
+      {!failed && (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className={`relative z-10 ${className}`}
+        />
+      )}
+    </div>
+  )
+}
+
 function SectionTitle({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
     <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
@@ -93,11 +127,11 @@ export default function QingkaDownloadPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <img
+            <AppImage
               src="https://bianliangrensheng.cn/gImage/content/qingka-home.png"
               alt="轻卡记应用截图"
-              loading="lazy"
-              className={`${styles.heroImage} mx-auto w-full max-w-xs rounded-2xl border border-solid border-border object-cover shadow-blog`}
+              wrapperClassName={`${styles.heroImage} mx-auto aspect-[3/4] w-full max-w-xs rounded-2xl border border-solid border-border shadow-blog`}
+              className="h-full w-full rounded-2xl object-cover"
             />
           </motion.div>
         </section>
@@ -166,10 +200,11 @@ export default function QingkaDownloadPage() {
               <h3 className="m-0 text-base font-semibold">微信小程序</h3>
               <p className="mb-4 mt-1 text-xs text-secondary">随时随地记录健康数据</p>
               <div className="rounded-xl border border-solid border-border bg-background p-2">
-                <img
+                <AppImage
                   src="https://bianliangrensheng.cn/gImage/content/qingka-miniprogram-code.jpg"
                   alt="微信小程序码"
-                  loading="lazy"
+                  icon="ri:qr-code-line"
+                  wrapperClassName="h-40 w-40 rounded-xl border border-solid border-border bg-background p-2"
                   className="h-36 w-36 rounded-lg object-cover"
                 />
               </div>
@@ -193,11 +228,11 @@ export default function QingkaDownloadPage() {
           <div className={styles.screenshotStrip}>
             {SCREENSHOTS.map(screenshot => (
               <figure key={screenshot.src} className="m-0">
-                <img
+                <AppImage
                   src={screenshot.src}
                   alt={screenshot.caption}
-                  loading="lazy"
-                  className="h-80 w-auto rounded-xl border border-solid border-border object-cover"
+                  wrapperClassName="h-80 w-56 rounded-xl border border-solid border-border"
+                  className="h-full w-full rounded-xl object-cover"
                 />
                 <figcaption className="mt-2 text-center text-xs text-secondary">{screenshot.caption}</figcaption>
               </figure>
@@ -220,7 +255,7 @@ export default function QingkaDownloadPage() {
                 key={faq.q}
                 className="bg-blog shadow-blog group rounded-xl border border-solid border-transparent transition open:border-primary/30"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                <summary className={`${styles.faqSummary} flex cursor-pointer list-none items-center justify-between gap-2 p-4 text-sm font-medium`}>
                   {faq.q}
                   <Icon icon="ri:arrow-down-s-line" className="shrink-0 text-secondary transition group-open:rotate-180" />
                 </summary>

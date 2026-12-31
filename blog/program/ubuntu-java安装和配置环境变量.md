@@ -1,5 +1,4 @@
 ---
-id: 1037
 slug: ubuntu-java-installation-environment-setup
 title: Ubuntu Java安装和配置环境变量：完整指南
 authors: bianliang

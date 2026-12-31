@@ -1,5 +1,4 @@
 ---
-id: 1027
 slug: springboot-yml-multiple-environments
 title: SpringBoot的yml多环境配置的方法
 date: 2025-03-25

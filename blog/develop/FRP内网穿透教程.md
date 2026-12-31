@@ -1,5 +1,4 @@
 ---
-id: 1041
 slug: frp-internal-network-penetration-tutorial
 title: FRP内网穿透教程：轻松实现本地开发环境与公网的连接
 authors: [bianliang]

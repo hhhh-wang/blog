@@ -1,5 +1,4 @@
 ---
-id: husky
 slug: /husky
 title: husky
 authors: kuizuo

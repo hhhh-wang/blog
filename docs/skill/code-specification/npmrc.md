@@ -1,5 +1,4 @@
 ---
-id: npmrc
 slug: /npmrc
 title: npmrc
 authors: kuizuo

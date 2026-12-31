@@ -1,5 +1,4 @@
 ---
-id: github-apps-example
 slug: github-apps-example
 title: github apps示例
 date: 2021-10-01
