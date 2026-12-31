@@ -44,39 +44,76 @@ jobs:
           test -d build/assets
           test -d build/img
 
-      - name: Upload static files
+      - name: Package build
+        run: tar -C build -czf blog-build.tar.gz .
+
+      - name: Upload release archive
         uses: appleboy/scp-action@master
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
-          source: "build/*"
-          target: "/model/blog/build/"
-          strip_components: 1
+          source: "blog-build.tar.gz"
+          target: "/model/blog/"
 
-      - name: Configure OpenResty and remove blog container entrypoint
+      - name: Configure OpenResty and activate release
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          RELEASE_ID: ${{ github.sha }}
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
+          envs: RELEASE_ID
           script_stop: true
           command_timeout: 15m
           script: |
             set -eu
 
             APP_DIR="/model/1panel/apps/openresty/openresty"
-            BUILD_DIR="/model/blog/build"
+            BASE_DIR="/model/blog"
             COMPOSE_FILE="$APP_DIR/docker-compose.yml"
             CERT_FILE="$APP_DIR/conf/ssl/fullchain.pem"
             KEY_FILE="$APP_DIR/conf/ssl/privkey.pem"
+            ARCHIVE="$BASE_DIR/incoming/blog-build.tar.gz"
 
-            test -s "$BUILD_DIR/index.html"
             test -f "$COMPOSE_FILE"
             test -f "$CERT_FILE"
             test -f "$KEY_FILE"
+            test -s "$BASE_DIR/blog-build.tar.gz"
+
+            mkdir -p "$BASE_DIR/incoming" "$BASE_DIR/releases"
+            mv -f "$BASE_DIR/blog-build.tar.gz" "$ARCHIVE"
+
+            if [ -z "$RELEASE_ID" ]; then
+              RELEASE_ID="$(date +%Y%m%d%H%M%S)"
+            fi
+
+            RELEASE_DIR="$BASE_DIR/releases/$RELEASE_ID"
+            TEMP_DIR="$BASE_DIR/releases/.$RELEASE_ID.tmp"
+            STAMP="$(date +%Y%m%d%H%M%S)"
+            OLD_BUILD_PATH=""
+
+            rm -rf "$TEMP_DIR" "$RELEASE_DIR"
+            mkdir -p "$TEMP_DIR"
+            tar -xzf "$ARCHIVE" -C "$TEMP_DIR"
+            test -s "$TEMP_DIR/index.html"
+            test -s "$TEMP_DIR/404.html"
+            test -d "$TEMP_DIR/assets"
+            test -d "$TEMP_DIR/img"
+            mv "$TEMP_DIR" "$RELEASE_DIR"
+            rm -f "$ARCHIVE"
+
+            if [ -L "$BASE_DIR/build" ]; then
+              OLD_BUILD_PATH="$(readlink -f "$BASE_DIR/build")"
+              rm -f "$BASE_DIR/build"
+            elif [ -d "$BASE_DIR/build" ]; then
+              OLD_BUILD_PATH="$BASE_DIR/legacy-build-$STAMP"
+              mv "$BASE_DIR/build" "$OLD_BUILD_PATH"
+            fi
+            ln -s "$RELEASE_DIR" "$BASE_DIR/build"
 
             cd "$APP_DIR"
 
@@ -89,7 +126,7 @@ jobs:
             fi
 
             mkdir -p "$WEBSITE_DIR/conf.d" "$APP_DIR/backup"
-            BACKUP_DIR="$APP_DIR/backup/blog-openresty-$(date +%Y%m%d%H%M%S)"
+            BACKUP_DIR="$APP_DIR/backup/blog-openresty-$STAMP"
             mkdir -p "$BACKUP_DIR"
             cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
             cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
@@ -97,7 +134,11 @@ jobs:
               cp "$WEBSITE_DIR/conf.d/blog.conf" "$BACKUP_DIR/blog.conf"
             fi
 
-            MOUNT_LINE="            - /model/blog/build:/model/blog/build:ro"
+            if grep -Fq '/model/blog/build:/model/blog/build:ro' "$COMPOSE_FILE"; then
+              sed -i '\|/model/blog/build:/model/blog/build:ro|d' "$COMPOSE_FILE"
+            fi
+
+            MOUNT_LINE="            - /model/blog:/model/blog:ro"
             if ! grep -Fqx -- "$MOUNT_LINE" "$COMPOSE_FILE"; then
               COMPOSE_TMP="$COMPOSE_FILE.tmp"
               awk -v mount="$MOUNT_LINE" '
@@ -182,6 +223,10 @@ jobs:
 
             rollback() {
               docker compose down >/dev/null 2>&1 || true
+              rm -f "$BASE_DIR/build"
+              if [ -n "$OLD_BUILD_PATH" ] && [ -e "$OLD_BUILD_PATH" ]; then
+                ln -s "$OLD_BUILD_PATH" "$BASE_DIR/build"
+              fi
               if [ "$BLOG_EXISTS" = true ] && ! docker ps --format '{{.Names}}' | grep -Fxq blog; then
                 docker start blog >/dev/null 2>&1 || true
               fi
@@ -207,9 +252,9 @@ jobs:
             fi
 
             if [ "$CERT_OK" = false ] && [ -x "$ACME_BIN" ]; then
-              mkdir -p "$BUILD_DIR/.well-known/acme-challenge"
+              mkdir -p "$BASE_DIR/build/.well-known/acme-challenge"
               "$ACME_BIN" --set-default-ca --server letsencrypt || true
-              if "$ACME_BIN" --issue --server letsencrypt -d bianliangrensheng.cn -w "$BUILD_DIR" --keylength ec-256; then
+              if "$ACME_BIN" --issue --server letsencrypt -d bianliangrensheng.cn -w "$BASE_DIR/build" --keylength ec-256; then
                 "$ACME_BIN" --install-cert -d bianliangrensheng.cn --ecc \
                   --fullchain-file "$CERT_FILE" \
                   --key-file "$KEY_FILE" \
