@@ -37,6 +37,14 @@ jobs:
             mkdir -p "$LETSENCRYPT_DIR" "$SSL_DIR"
 
             docker pull "$CERTBOT_IMAGE"
+            docker image inspect "$CERTBOT_IMAGE" --format 'entrypoint={{json .Config.Entrypoint}} cmd={{json .Config.Cmd}}'
+            set +e
+            docker run --rm "$CERTBOT_IMAGE" certbot --version
+            VERSION_RC=$?
+            docker run --rm "$CERTBOT_IMAGE" --version
+            DEFAULT_VERSION_RC=$?
+            set -e
+            echo "certbot_version_rc=$VERSION_RC default_version_rc=$DEFAULT_VERSION_RC"
             if [ -f "$LETSENCRYPT_DIR/live/bianliangrensheng.cn/fullchain.pem" ]; then
               docker run --rm                 -v "$LETSENCRYPT_DIR:/etc/letsencrypt"                 -v "$BASE_DIR:/var/www/blog"                 "$CERTBOT_IMAGE" certbot renew                 --webroot                 -w /var/www/blog/build                 --non-interactive
             else
