@@ -1,13 +1,13 @@
-name: OpenResty container diagnostics
+name: OpenResty runtime probe
 
 on:
   workflow_dispatch:
 
 jobs:
-  inspect:
+  probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect failed OpenResty container
+      - name: Probe OpenResty startup and restore blog
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -17,15 +17,21 @@ jobs:
           script_stop: true
           command_timeout: 10m
           script: |
-            set -eu
+            set -u
+            APP_DIR="/model/1panel/apps/openresty/openresty"
+            cd "$APP_DIR"
+            docker update --restart=no blog >/dev/null 2>&1 || true
+            docker stop blog >/dev/null 2>&1 || true
+            docker compose up -d
+            sleep 5
+            echo "--- compose status ---"
+            docker compose ps -a || true
             echo "--- containers ---"
             docker ps -a --format 'table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}'
-            echo "--- openresty compose ps ---"
-            cd /model/1panel/apps/openresty/openresty
-            docker compose ps -a || true
-            echo "--- openresty logs ---"
-            docker logs --tail 200 1Panel-openresty-Ua0T 2>&1 || true
-            echo "--- openresty inspect ---"
-            docker inspect 1Panel-openresty-Ua0T --format 'status={{.State.Status}} exit={{.State.ExitCode}} error={{.State.Error}} restart={{.RestartCount}} mounts={{json .Mounts}}' 2>/dev/null || true
-            echo "--- blog status ---"
-            docker inspect blog --format 'status={{.State.Status}} restart={{.HostConfig.RestartPolicy.Name}} ports={{json .HostConfig.PortBindings}}' 2>/dev/null || true
+            echo "--- compose logs ---"
+            docker compose logs --tail 200 || true
+            echo "--- container logs ---"
+            CONTAINER="$(docker compose ps -q openresty 2>/dev/null || true)"
+            if [ -n "$CONTAINER" ]; then docker logs --tail 200 "$CONTAINER" || true; fi
+            docker compose down >/dev/null 2>&1 || true
+            docker start blog >/dev/null 2>&1 || true
