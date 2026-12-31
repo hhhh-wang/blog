@@ -133,6 +133,7 @@ jobs:
             mkdir -p "$BACKUP_DIR"
             cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
             cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
+            sed -i '/1pwaf/d' "$APP_DIR/conf/nginx.conf"
             if [ -f "$WEBSITE_DIR/conf.d/blog.conf" ]; then
               cp "$WEBSITE_DIR/conf.d/blog.conf" "$BACKUP_DIR/blog.conf"
             fi
