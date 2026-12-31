@@ -50,3 +50,13 @@ jobs:
             docker inspect blog --format 'image={{.Config.Image}} status={{.State.Status}} ports={{json .HostConfig.PortBindings}} mounts={{json .Mounts}}' 2>/dev/null || true
             echo "--- openresty app files ---"
             find /model/1panel/apps/openresty/openresty -maxdepth 3 -type f 2>/dev/null | sort | head -120
+            echo "--- certificate details ---"
+            openssl x509 -in /model/1panel/apps/openresty/openresty/conf/ssl/fullchain.pem -noout -subject -issuer -dates 2>/dev/null || true
+            echo "--- openresty compose ---"
+            sed -n '1,260p' /model/1panel/apps/openresty/openresty/docker-compose.yml 2>/dev/null || true
+            echo "--- openresty nginx config ---"
+            sed -n '1,260p' /model/1panel/apps/openresty/openresty/conf/nginx.conf 2>/dev/null || true
+            echo "--- openresty ssl site config ---"
+            sed -n '1,260p' /model/1panel/apps/openresty/openresty/conf/ssl/*_ssl.conf 2>/dev/null || true
+            echo "--- openresty compose status ---"
+            (cd /model/1panel/apps/openresty/openresty && docker compose ps) 2>/dev/null || true
