@@ -29,7 +29,7 @@ jobs:
         with:
           version: '9.8.0'
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build
@@ -48,16 +48,16 @@ jobs:
         run: tar -C build -czf blog-build.tar.gz .
 
       - name: Upload release archive
-        uses: appleboy/scp-action@master
+        uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
-          source: "blog-build.tar.gz"
-          target: "/model/blog/"
+          source: blog-build.tar.gz
+          target: /model/blog/
 
-      - name: Configure OpenResty and activate release
+      - name: Activate OpenResty release
         uses: appleboy/ssh-action@v1.2.0
         env:
           RELEASE_ID: ${{ github.sha }}
@@ -75,26 +75,19 @@ jobs:
             APP_DIR="/model/1panel/apps/openresty/openresty"
             BASE_DIR="/model/blog"
             COMPOSE_FILE="$APP_DIR/docker-compose.yml"
-            CERT_FILE="$APP_DIR/conf/ssl/fullchain.pem"
-            KEY_FILE="$APP_DIR/conf/ssl/privkey.pem"
+            SITE_FILE="$APP_DIR/conf/http.d/50-bianliangrensheng.cn.conf"
             ARCHIVE="$BASE_DIR/incoming/blog-build.tar.gz"
 
             test -f "$COMPOSE_FILE"
-            test -f "$CERT_FILE"
-            test -f "$KEY_FILE"
             test -s "$BASE_DIR/blog-build.tar.gz"
 
             mkdir -p "$BASE_DIR/incoming" "$BASE_DIR/releases"
             mv -f "$BASE_DIR/blog-build.tar.gz" "$ARCHIVE"
 
-            if [ -z "$RELEASE_ID" ]; then
-              RELEASE_ID="$(date +%Y%m%d%H%M%S)"
-            fi
-
+            RELEASE_ID="${RELEASE_ID:-$(date +%Y%m%d%H%M%S)}"
             RELEASE_DIR="$BASE_DIR/releases/$RELEASE_ID"
             TEMP_DIR="$BASE_DIR/releases/.$RELEASE_ID.tmp"
             STAMP="$(date +%Y%m%d%H%M%S)"
-            OLD_BUILD_PATH=""
 
             rm -rf "$TEMP_DIR" "$RELEASE_DIR"
             mkdir -p "$TEMP_DIR"
@@ -107,47 +100,37 @@ jobs:
             rm -f "$ARCHIVE"
 
             if [ -L "$BASE_DIR/build" ]; then
-              OLD_BUILD_PATH="$(readlink -f "$BASE_DIR/build")"
               rm -f "$BASE_DIR/build"
             elif [ -d "$BASE_DIR/build" ]; then
-              OLD_BUILD_PATH="$BASE_DIR/legacy-build-$STAMP"
-              mv "$BASE_DIR/build" "$OLD_BUILD_PATH"
+              mv "$BASE_DIR/build" "$BASE_DIR/legacy-build-$STAMP"
             fi
             ln -s "$RELEASE_DIR" "$BASE_DIR/build"
 
-            sed -i '/^        build:/,/^        container_name:/ { /^        container_name:/!d; }' "$COMPOSE_FILE"
-            sed -i 's#image: 1panel/openresty:[^ ]*#image: openresty/openresty:latest#' "$COMPOSE_FILE"
-
-            cd "$APP_DIR"
-
-            WEBSITE_DIR=""
-            if [ -f "$APP_DIR/.env" ]; then
-              WEBSITE_DIR="$(sed -n 's/^WEBSITE_DIR=//p' "$APP_DIR/.env" | tail -n 1 | sed 's/^"//; s/"$//')"
-            fi
-            if [ -z "$WEBSITE_DIR" ]; then
-              WEBSITE_DIR="$APP_DIR/website"
-            fi
-
-            mkdir -p "$WEBSITE_DIR/conf.d" "$APP_DIR/backup"
+            mkdir -p "$APP_DIR/conf/http.d" "$APP_DIR/backup"
             BACKUP_DIR="$APP_DIR/backup/blog-openresty-$STAMP"
             mkdir -p "$BACKUP_DIR"
             cp "$COMPOSE_FILE" "$BACKUP_DIR/docker-compose.yml"
             cp "$APP_DIR/conf/nginx.conf" "$BACKUP_DIR/nginx.conf"
-            sed -i '/1pwaf/d' "$APP_DIR/conf/nginx.conf"
-            if [ -f "$WEBSITE_DIR/conf.d/blog.conf" ]; then
-              cp "$WEBSITE_DIR/conf.d/blog.conf" "$BACKUP_DIR/blog.conf"
-            fi
 
-            if grep -Fq '/model/blog/build:/model/blog/build:ro' "$COMPOSE_FILE"; then
-              sed -i '\|/model/blog/build:/model/blog/build:ro|d' "$COMPOSE_FILE"
-            fi
+            sed -i '/1pwaf\/init.lua/d' "$APP_DIR/conf/nginx.conf"
 
-            MOUNT_LINE="            - /model/blog:/model/blog:ro"
-            if ! grep -Fqx -- "$MOUNT_LINE" "$COMPOSE_FILE"; then
+            if ! grep -Fq -- '/model/blog:/model/blog:ro' "$COMPOSE_FILE"; then
               sed -i '/\/etc\/localtime:\/etc\/localtime/i\            - /model/blog:/model/blog:ro' "$COMPOSE_FILE"
             fi
+            sed -i 's#image: 1panel/openresty:[^ ]*#image: openresty/openresty:latest#' "$COMPOSE_FILE"
 
-            cat > "$WEBSITE_DIR/conf.d/blog.conf" <<'NGINX'
+            find "$APP_DIR/conf/http.d" "$APP_DIR/conf.d" -maxdepth 1 -type f -name '*.conf' -print0 2>/dev/null |
+              while IFS= read -r -d '' conf; do
+                if [ "$conf" = "$SITE_FILE" ]; then
+                  continue
+                fi
+                if grep -Eiq 'bianliangrensheng\.cn|/model/blog' "$conf"; then
+                  cp "$conf" "$BACKUP_DIR/$(basename "$conf")"
+                  rm -f "$conf"
+                fi
+              done
+
+            cat > "$SITE_FILE" <<'NGINX'
             server {
                 listen 80;
                 listen [::]:80;
@@ -165,8 +148,8 @@ jobs:
             }
 
             server {
-                listen 443 ssl http2;
-                listen [::]:443 ssl http2;
+                listen 443 ssl;
+                listen [::]:443 ssl;
                 server_name bianliangrensheng.cn www.bianliangrensheng.cn;
 
                 root /model/blog/build;
@@ -202,6 +185,7 @@ jobs:
             }
             NGINX
 
+            cd "$APP_DIR"
             docker compose config >/dev/null
             docker compose run --rm --no-deps openresty openresty -t
 
@@ -209,59 +193,21 @@ jobs:
             if docker inspect blog >/dev/null 2>&1; then
               BLOG_EXISTS=true
               docker update --restart=no blog >/dev/null
-              docker stop blog >/dev/null
+              docker stop blog >/dev/null 2>&1 || true
             fi
 
-            rollback() {
-              docker compose down >/dev/null 2>&1 || true
-              rm -f "$BASE_DIR/build"
-              if [ -n "$OLD_BUILD_PATH" ] && [ -e "$OLD_BUILD_PATH" ]; then
-                ln -s "$OLD_BUILD_PATH" "$BASE_DIR/build"
-              fi
-              if [ "$BLOG_EXISTS" = true ] && ! docker ps --format '{{.Names}}' | grep -Fxq blog; then
-                docker start blog >/dev/null 2>&1 || true
-              fi
-            }
-            trap 'status=$?; if [ "$status" -ne 0 ]; then rollback; fi; exit "$status"' EXIT
-
-            docker compose up -d --no-build
+            docker compose up -d --force-recreate --no-build
             docker compose exec -T openresty openresty -t
-
-            ACME_HOME="/root/.acme.sh"
-            if [ ! -x "$ACME_HOME/acme.sh" ]; then
-              if curl -fsSL https://get.acme.sh | sh -s email=kun64855@gmail.com; then
-                :
-              else
-                echo "acme.sh 安装失败，保留现有证书继续提供服务"
-              fi
-            fi
-
-            ACME_BIN="$ACME_HOME/acme.sh"
-            CERT_OK=false
-            if openssl x509 -in "$CERT_FILE" -noout -subject -checkend 2592000 2>/dev/null | grep -q "CN = bianliangrensheng.cn"; then
-              CERT_OK=true
-            fi
-
-            if [ "$CERT_OK" = false ] && [ -x "$ACME_BIN" ]; then
-              mkdir -p "$BASE_DIR/build/.well-known/acme-challenge"
-              "$ACME_BIN" --set-default-ca --server letsencrypt || true
-              if "$ACME_BIN" --issue --server letsencrypt -d bianliangrensheng.cn -w "$BASE_DIR/build" --keylength ec-256; then
-                "$ACME_BIN" --install-cert -d bianliangrensheng.cn --ecc \
-                  --fullchain-file "$CERT_FILE" \
-                  --key-file "$KEY_FILE" \
-                  --reloadcmd "cd '$APP_DIR' && docker compose exec -T openresty openresty -s reload"
-              else
-                echo "Let's Encrypt 申请失败，保留现有证书继续提供服务"
-              fi
-            fi
-
             docker compose exec -T openresty openresty -s reload
-            curl -fsS --max-time 30 -I -H 'Host: bianliangrensheng.cn' http://127.0.0.1/ | sed -n '1p'
-            curl -kfsS --max-time 30 -I --resolve bianliangrensheng.cn:443:127.0.0.1 https://bianliangrensheng.cn/ | sed -n '1p'
+
+            HTTP_STATUS="$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' -H 'Host: bianliangrensheng.cn' http://127.0.0.1/)"
+            test "$HTTP_STATUS" = "301"
+
+            HTTPS_STATUS="$(curl -ksS --max-time 30 -o /dev/null -w '%{http_code}' --resolve bianliangrensheng.cn:443:127.0.0.1 https://bianliangrensheng.cn/)"
+            test "$HTTPS_STATUS" = "200"
 
             if [ "$BLOG_EXISTS" = true ]; then
-              docker rm blog >/dev/null
+              docker rm blog >/dev/null 2>&1 || true
             fi
 
-            trap - EXIT
-            echo "OpenResty 已统一接管博客 80/443，博客容器已移除"
+            echo "OpenResty 已统一接管 80/443，博客容器已移除，HTTP=$HTTP_STATUS HTTPS=$HTTPS_STATUS"
