@@ -1,0 +1,36 @@
+name: OpenResty server preflight
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect server without changing it
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script_stop: true
+          command_timeout: 10m
+          script: |
+            set -eu
+            echo "host=$(hostname)"
+            echo "user=$(whoami)"
+            echo "--- disk ---"
+            df -h /model/blog /model/1panel/apps/openresty/openresty
+            echo "--- blog files ---"
+            ls -ld /model/blog/build /model/blog/incoming /model/blog/releases 2>/dev/null || true
+            ls -lh /model/blog/blog-build.tar.gz /model/blog/incoming/blog-build.tar.gz 2>/dev/null || true
+            echo "--- transfer processes ---"
+            ps -ef | grep -E "[s]cp|[s]shd:|[t]ar" || true
+            echo "--- containers ---"
+            docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Ports}}'
+            echo "--- openresty env ---"
+            grep -E '^(WEBSITE_DIR|CONTAINER_NAME|CPUS|MEMORY_LIMIT)=' /model/1panel/apps/openresty/openresty/.env 2>/dev/null || true
+            echo "--- compose config mounts ---"
+            cd /model/1panel/apps/openresty/openresty
+            docker compose config | sed -n '/volumes:/,/^[^ ]/p' | sed -n '1,80p'
