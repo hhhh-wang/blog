@@ -27,7 +27,7 @@ function Name() {
     <motion.div
       className={styles.hero_text}
       custom={1}
-      initial="hidden"
+      initial={false}
       animate="visible"
       variants={variants}
       onMouseMove={e => {
@@ -63,7 +63,7 @@ export default function Hero() {
           <Name />
           <motion.div
             custom={2}
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={variants}
             className={styles.tagline}
@@ -80,16 +80,16 @@ export default function Hero() {
               你可以把这当成是技术日记，也可以当成老登的人生反思录，反正我写得认真，你看得开心就行。
             </p>
           </motion.div>
-          <motion.div custom={3} initial="hidden" animate="visible" variants={variants}>
+          <motion.div custom={3} initial={false} animate="visible" variants={variants}>
             <Typewriter />
           </motion.div>
-          <motion.div custom={4} initial="hidden" animate="visible" variants={variants}>
+          <motion.div custom={4} initial={false} animate="visible" variants={variants}>
             <SocialLinks />
           </motion.div>
           <motion.div
             className={styles.heroActions}
             custom={5}
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={variants}
           >
@@ -105,7 +105,7 @@ export default function Hero() {
 
         <motion.div
           className={styles.heroVisual}
-          initial={{ opacity: 0, scale: 0.94, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >

@@ -13,7 +13,7 @@
     --ifm-color-primary-lighter: #b0e6ff;
     --ifm-color-primary-lightest: #d5f1fd;
     --ifm-code-font-size: 95%;
-    --ifm-font-family-base: misans, ui-sans-serif, system-ui, -apple-system;
+    --ifm-font-family-base: "Microsoft YaHei", "PingFang SC", ui-sans-serif, system-ui, -apple-system;
 
     --ifm-heading-font-family: ui-sans-serif, system-ui, -apple-system;
 
@@ -102,7 +102,7 @@ html {
 }
 
 body {
-  font-family: "Microsoft YaHei", "微软雅黑", misans, system-ui, -apple-system, 'PingFang SC';
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", ui-sans-serif, system-ui, -apple-system;
   font-size: 16px;
 }
 
@@ -651,8 +651,8 @@ html[data-theme='dark'] .homeContent {
   --ifm-color-primary-lightest: #e7efff;
   --ifm-link-color: #2563eb;
   --ifm-heading-color: #14213d;
-  --ifm-font-family-base: "Microsoft YaHei", "PingFang SC", "MiSans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --ifm-heading-font-family: "Microsoft YaHei", "PingFang SC", "MiSans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifm-font-family-base: "Microsoft YaHei", "PingFang SC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifm-heading-font-family: "Microsoft YaHei", "PingFang SC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --ifm-line-height-base: 1.75;
   --ifm-navbar-height: 72px;
   --ifm-navbar-background-color: rgba(248, 250, 252, 0.78);
