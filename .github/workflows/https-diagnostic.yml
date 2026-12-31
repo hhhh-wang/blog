@@ -44,3 +44,9 @@ jobs:
             if command -v docker >/dev/null 2>&1; then docker ps --format 'table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Ports}}' || true; fi
             echo "--- candidate files ---"
             find /usr /opt /root /etc /model -maxdepth 6 -type f \( -name nginx -o -name openresty -o -name nginx.conf \) 2>/dev/null | head -80
+            echo "--- blog deploy nginx ---"
+            sed -n '1,260p' /model/blog/deploy/nginx.conf 2>/dev/null || true
+            echo "--- blog container inspect ---"
+            docker inspect blog --format 'image={{.Config.Image}} status={{.State.Status}} ports={{json .HostConfig.PortBindings}} mounts={{json .Mounts}}' 2>/dev/null || true
+            echo "--- openresty app files ---"
+            find /model/1panel/apps/openresty/openresty -maxdepth 3 -type f 2>/dev/null | sort | head -120
