@@ -115,6 +115,9 @@ jobs:
             fi
             ln -s "$RELEASE_DIR" "$BASE_DIR/build"
 
+            sed -i '/^        build:/,/^        container_name:/ { /^        container_name:/!d; }' "$COMPOSE_FILE"
+            sed -i 's#image: 1panel/openresty:[^ ]*#image: openresty/openresty:latest#' "$COMPOSE_FILE"
+
             cd "$APP_DIR"
 
             WEBSITE_DIR=""
@@ -199,7 +202,7 @@ jobs:
             NGINX
 
             docker compose config >/dev/null
-            docker compose run --rm --no-deps openresty openresty -t
+            docker compose run --rm --no-deps --no-build openresty openresty -t
 
             BLOG_EXISTS=false
             if docker inspect blog >/dev/null 2>&1; then
