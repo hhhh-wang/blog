@@ -31,6 +31,10 @@ export default function ShowcaseCard({ project }: { project: Project }) {
               src={project.preview}
               alt={project.title}
               loading="lazy"
+              decoding="async"
+              onError={event => {
+                event.currentTarget.src = '/img/article-illustration.svg'
+              }}
               onLoad={() => setPreviewLoaded(true)}
               onError={() => {
                 setPreviewFailed(true)

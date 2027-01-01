@@ -29,6 +29,10 @@ function ProjectCard({ project, large }: { project: Project; large?: boolean }) 
             src={project.preview}
             alt={project.title}
             loading="lazy"
+            decoding="async"
+            onError={event => {
+              event.currentTarget.src = '/img/article-illustration.svg'
+            }}
             className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 md:h-52"
           />
         </div>
