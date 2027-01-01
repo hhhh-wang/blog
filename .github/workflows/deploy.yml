@@ -86,17 +86,42 @@ jobs:
             --title "博客部署镜像 $GITHUB_SHA" \
             --notes "由 GitHub Actions 构建的博客部署镜像归档"
 
-      - name: 上传部署镜像归档到服务器
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SERVER_PORT }}
-          source: blog-image.tar.gz
-          target: /model/blog/incoming
-          overwrite: true
-          command_timeout: 20m
+      - name: 并行上传部署镜像归档分片
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          RELEASE_ID: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          KEY_FILE="$RUNNER_TEMP/blog-deploy-key"
+          PART_PREFIX="$RUNNER_TEMP/blog-image-part-"
+          REMOTE_PREFIX="/model/blog/incoming/.blog-image-$RELEASE_ID.part-"
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY_FILE"
+          trap 'rm -f "$KEY_FILE" "$PART_PREFIX"*' EXIT
+
+          ssh -i "$KEY_FILE" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            -p "$SERVER_PORT" "$SERVER_USERNAME@$SERVER_HOST" \
+            'mkdir -p /model/blog/incoming'
+          split -n 8 -d -a 2 blog-image.tar.gz "$PART_PREFIX"
+
+          UPLOAD_PIDS=()
+          for part in "$PART_PREFIX"*; do
+            remote_part="$REMOTE_PREFIX$(basename "$part")"
+            scp -q -i "$KEY_FILE" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+              -P "$SERVER_PORT" "$part" "$SERVER_USERNAME@$SERVER_HOST:$remote_part" &
+            UPLOAD_PIDS+=("$!")
+          done
+
+          UPLOAD_FAILED=0
+          for upload_pid in "${UPLOAD_PIDS[@]}"; do
+            if ! wait "$upload_pid"; then
+              UPLOAD_FAILED=1
+            fi
+          done
+          test "$UPLOAD_FAILED" -eq 0
 
       - name: 从镜像部署静态站点并刷新 OpenResty
         uses: appleboy/ssh-action@v1.2.0
@@ -140,6 +165,10 @@ jobs:
             trap cleanup_image_extract EXIT
 
             rm -rf "$PART_DIR"
+            PART_COUNT="$(find "$BASE_DIR/incoming" -maxdepth 1 -type f -name ".blog-image-$RELEASE_ID.part-*" | wc -l)"
+            test "$PART_COUNT" -eq 8
+            cat "$BASE_DIR/incoming/.blog-image-$RELEASE_ID.part-"* > "$IMAGE_ARCHIVE"
+            rm -f "$BASE_DIR/incoming/.blog-image-$RELEASE_ID.part-"*
             test -s "$IMAGE_ARCHIVE"
             docker load < "$IMAGE_ARCHIVE" >/dev/null
             docker image inspect "$IMAGE" >/dev/null
