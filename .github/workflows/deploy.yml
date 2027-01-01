@@ -115,6 +115,7 @@ jobs:
             RELEASE_DIR="$BASE_DIR/releases/$RELEASE_ID"
             TEMP_DIR="$BASE_DIR/releases/.$RELEASE_ID.tmp"
             CONTAINER_NAME="blog-image-$RELEASE_ID"
+            PART_DIR="$BASE_DIR/incoming/.blog-image-$RELEASE_ID.parts"
             STAMP="$(date +%Y%m%d%H%M%S)"
 
             test -f "$COMPOSE_FILE"
@@ -124,14 +125,49 @@ jobs:
               docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
               rm -rf "$TEMP_DIR"
               rm -f "$IMAGE_ARCHIVE"
+              rm -rf "$PART_DIR"
             }
             trap cleanup_image_extract EXIT
 
             rm -f "$IMAGE_ARCHIVE"
-            curl --fail --silent --show-error --location \
-              --retry 5 --retry-delay 5 --retry-connrefused \
-              --connect-timeout 30 --max-time 900 \
-              "$DEPLOY_URL" -o "$IMAGE_ARCHIVE"
+            rm -rf "$PART_DIR"
+            mkdir -p "$PART_DIR"
+            TOTAL_BYTES="$(curl --fail --silent --show-error --location --head --max-time 60 "$DEPLOY_URL" |
+              awk 'tolower($1) == "content-length:" { gsub("\r", "", $2); size = $2 } END { print size }')"
+            case "$TOTAL_BYTES" in
+              ''|*[!0-9]*)
+                echo "无法读取镜像归档大小" >&2
+                exit 1
+                ;;
+            esac
+
+            PART_COUNT=16
+            DOWNLOAD_PIDS=()
+            for part in $(seq 0 $((PART_COUNT - 1))); do
+              START=$((part * TOTAL_BYTES / PART_COUNT))
+              END=$(((part + 1) * TOTAL_BYTES / PART_COUNT - 1))
+              EXPECTED_BYTES=$((END - START + 1))
+              PART_FILE="$PART_DIR/part-$part"
+              (
+                curl --fail --silent --show-error --location \
+                  --retry 5 --retry-delay 5 --retry-connrefused \
+                  --connect-timeout 30 --max-time 900 \
+                  --range "$START-$END" "$DEPLOY_URL" -o "$PART_FILE"
+                ACTUAL_BYTES="$(stat -c '%s' "$PART_FILE")"
+                test "$ACTUAL_BYTES" -eq "$EXPECTED_BYTES"
+              ) &
+              DOWNLOAD_PIDS+=("$!")
+            done
+
+            DOWNLOAD_FAILED=0
+            for download_pid in "${DOWNLOAD_PIDS[@]}"; do
+              if ! wait "$download_pid"; then
+                DOWNLOAD_FAILED=1
+              fi
+            done
+            test "$DOWNLOAD_FAILED" -eq 0
+            cat "$PART_DIR"/part-* > "$IMAGE_ARCHIVE"
+            test "$(stat -c '%s' "$IMAGE_ARCHIVE")" -eq "$TOTAL_BYTES"
             test -s "$IMAGE_ARCHIVE"
             docker load < "$IMAGE_ARCHIVE" >/dev/null
             docker image inspect "$IMAGE" >/dev/null
