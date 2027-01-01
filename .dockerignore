@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+.docusaurus
+build
+build-validation
+dev-server.log
+*.log
+*.tmp
+*.pem
+*.openssh
+v2rayn-deploy
+v2rayN-linux-64-WebAPI.zip

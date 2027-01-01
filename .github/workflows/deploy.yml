@@ -1,4 +1,4 @@
-name: Deploy to OpenResty
+name: Build and deploy OpenResty site
 
 on:
   push:
@@ -9,9 +9,12 @@ on:
       - 'public/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - 'astro.config.*'
-      - 'vite.config.*'
+      - 'static/**'
+      - 'docusaurus.config.*'
+      - 'sidebars.*'
       - 'tsconfig.json'
+      - 'Dockerfile'
+      - '.dockerignore'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -20,68 +23,75 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
+  packages: write
 
 jobs:
   deploy-server:
     runs-on: ubuntu-latest
     env:
+      IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/blog
       SITE_CONFIG_B64: c2VydmVyIHsKICAgIGxpc3RlbiA4MDsKICAgIGxpc3RlbiBbOjpdOjgwOwogICAgc2VydmVyX25hbWUgYmlhbmxpYW5ncmVuc2hlbmcuY24gd3d3LmJpYW5saWFuZ3JlbnNoZW5nLmNuOwoKICAgIGxvY2F0aW9uIF5+IC8ud2VsbC1rbm93bi9hY21lLWNoYWxsZW5nZS8gewogICAgICAgIHJvb3QgL21vZGVsL2Jsb2cvYnVpbGQ7CiAgICAgICAgZGVmYXVsdF90eXBlIHRleHQvcGxhaW47CiAgICAgICAgdHJ5X2ZpbGVzICR1cmkgPTQwNDsKICAgIH0KCiAgICBsb2NhdGlvbiAvIHsKICAgICAgICByZXR1cm4gMzAxIGh0dHBzOi8vYmlhbmxpYW5ncmVuc2hlbmcuY24kcmVxdWVzdF91cmk7CiAgICB9Cn0KCnNlcnZlciB7CiAgICBsaXN0ZW4gNDQzIHNzbDsKICAgIGxpc3RlbiBbOjpdOjQ0MyBzc2w7CiAgICBzZXJ2ZXJfbmFtZSBiaWFubGlhbmdyZW5zaGVuZy5jbiB3d3cuYmlhbmxpYW5ncmVuc2hlbmcuY247CgogICAgcm9vdCAvbW9kZWwvYmxvZy9idWlsZDsKICAgIGluZGV4IGluZGV4Lmh0bWw7CgogICAgc3NsX2NlcnRpZmljYXRlIC91c3IvbG9jYWwvb3BlbnJlc3R5L25naW54L2NvbmYvc3NsL2Z1bGxjaGFpbi5wZW07CiAgICBzc2xfY2VydGlmaWNhdGVfa2V5IC91c3IvbG9jYWwvb3BlbnJlc3R5L25naW54L2NvbmYvc3NsL3ByaXZrZXkucGVtOwogICAgc3NsX3Byb3RvY29scyBUTFN2MS4yIFRMU3YxLjM7CiAgICBzc2xfc2Vzc2lvbl9jYWNoZSBzaGFyZWQ6U1NMOjEwbTsKICAgIHNzbF9zZXNzaW9uX3RpbWVvdXQgMTBtOwoKICAgIGFkZF9oZWFkZXIgU3RyaWN0LVRyYW5zcG9ydC1TZWN1cml0eSAibWF4LWFnZT0zMTUzNjAwMDsgaW5jbHVkZVN1YkRvbWFpbnMiIGFsd2F5czsKICAgIGFkZF9oZWFkZXIgWC1Db250ZW50LVR5cGUtT3B0aW9ucyAibm9zbmlmZiIgYWx3YXlzOwogICAgYWRkX2hlYWRlciBSZWZlcnJlci1Qb2xpY3kgInN0cmljdC1vcmlnaW4td2hlbi1jcm9zcy1vcmlnaW4iIGFsd2F5czsKICAgIGFkZF9oZWFkZXIgUGVybWlzc2lvbnMtUG9saWN5ICJnZW9sb2NhdGlvbj0oKSwgbWljcm9waG9uZT0oKSwgY2FtZXJhPSgpIiBhbHdheXM7CgogICAgbG9jYXRpb24gXn4gLy53ZWxsLWtub3duL2FjbWUtY2hhbGxlbmdlLyB7CiAgICAgICAgcm9vdCAvbW9kZWwvYmxvZy9idWlsZDsKICAgICAgICBkZWZhdWx0X3R5cGUgdGV4dC9wbGFpbjsKICAgICAgICB0cnlfZmlsZXMgJHVyaSA9NDA0OwogICAgfQoKICAgIGxvY2F0aW9uIH4qIC4oY3NzfGpzfG1hcHxwbmd8anBnfGpwZWd8Z2lmfHN2Z3xpY298d2VicHxhdmlmfHdvZmZ8d29mZjJ8dHRmfGVvdCkkIHsKICAgICAgICBleHBpcmVzIDdkOwogICAgICAgIGFkZF9oZWFkZXIgQ2FjaGUtQ29udHJvbCAicHVibGljLCBtYXgtYWdlPTYwNDgwMCwgaW1tdXRhYmxlIjsKICAgICAgICBhZGRfaGVhZGVyIFgtQ29udGVudC1UeXBlLU9wdGlvbnMgIm5vc25pZmYiIGFsd2F5czsKICAgICAgICB0cnlfZmlsZXMgJHVyaSA9NDA0OwogICAgfQoKICAgIGxvY2F0aW9uIC8gewogICAgICAgIHRyeV9maWxlcyAkdXJpICR1cmkvICR1cmkuaHRtbCAvNDA0Lmh0bWw7CiAgICB9Cn0K
 
     steps:
-      - uses: actions/checkout@v4
+      - name: 检出代码
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: 设置 Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 登录 GitHub Container Registry
+        uses: docker/login-action@v3
         with:
-          node-version: '20'
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2
+      - name: 生成镜像标签
+        id: meta
+        uses: docker/metadata-action@v5
         with:
-          version: '9.8.0'
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,format=long,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: 在 GitHub Actions 构建并推送镜像
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=blog-image
+          cache-to: type=gha,scope=blog-image,mode=max
 
-      - name: Build
+      - name: 将博客镜像设为公开
         env:
-          NODE_ENV: production
-        run: pnpm build
-
-      - name: Validate build
+          GH_TOKEN: ${{ github.token }}
         run: |
-          test -s build/index.html
-          test -s build/404.html
-          test -d build/assets
-          test -d build/img
+          curl --fail-with-body --silent --show-error \
+            -X PATCH \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "${GITHUB_API_URL}/user/packages/container/blog" \
+            -d '{"visibility":"public"}'
 
-      - name: Package build
-        run: tar -C build -czf blog-build.tar.gz .
-
-      - name: Upload build archive to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SERVER_PORT }}
-          source: blog-build.tar.gz
-          target: /model/blog/
-          overwrite: true
-
-      - name: Activate OpenResty release
+      - name: 从镜像部署静态站点并刷新 OpenResty
         uses: appleboy/ssh-action@v1.2.0
         env:
           RELEASE_ID: ${{ github.sha }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/blog:sha-${{ github.sha }}
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
-          envs: RELEASE_ID,SITE_CONFIG_B64
+          envs: RELEASE_ID,IMAGE,SITE_CONFIG_B64
           script_stop: true
-          command_timeout: 15m
+          command_timeout: 20m
           script: |
             set -eu
 
@@ -89,28 +99,33 @@ jobs:
             BASE_DIR="/model/blog"
             COMPOSE_FILE="$APP_DIR/docker-compose.yml"
             SITE_FILE="$APP_DIR/conf/http.d/50-bianliangrensheng.cn.conf"
-            ARCHIVE="$BASE_DIR/incoming/blog-build.tar.gz"
-
-            test -f "$COMPOSE_FILE"
-            test -s "$BASE_DIR/blog-build.tar.gz"
-
-            mkdir -p "$BASE_DIR/incoming" "$BASE_DIR/releases"
-            mv -f "$BASE_DIR/blog-build.tar.gz" "$ARCHIVE"
-
-            RELEASE_ID="${RELEASE_ID:-$(date +%Y%m%d%H%M%S)}"
+            RELEASE_ID="${RELEASE_ID:?缺少提交版本号}"
+            IMAGE="${IMAGE:?缺少博客镜像地址}"
             RELEASE_DIR="$BASE_DIR/releases/$RELEASE_ID"
             TEMP_DIR="$BASE_DIR/releases/.$RELEASE_ID.tmp"
+            CONTAINER_NAME="blog-image-$RELEASE_ID"
             STAMP="$(date +%Y%m%d%H%M%S)"
 
+            test -f "$COMPOSE_FILE"
+            mkdir -p "$BASE_DIR/releases"
+
+            cleanup_image_extract() {
+              docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+              rm -rf "$TEMP_DIR"
+            }
+            trap cleanup_image_extract EXIT
+
+            docker pull "$IMAGE"
             rm -rf "$TEMP_DIR" "$RELEASE_DIR"
             mkdir -p "$TEMP_DIR"
-            tar -xzf "$ARCHIVE" -C "$TEMP_DIR"
+            docker create --name "$CONTAINER_NAME" "$IMAGE" >/dev/null
+            docker cp "$CONTAINER_NAME:/site/." "$TEMP_DIR/"
+
             test -s "$TEMP_DIR/index.html"
             test -s "$TEMP_DIR/404.html"
             test -d "$TEMP_DIR/assets"
             test -d "$TEMP_DIR/img"
             mv "$TEMP_DIR" "$RELEASE_DIR"
-            rm -f "$ARCHIVE"
 
             if [ -L "$BASE_DIR/build" ]; then
               rm -f "$BASE_DIR/build"
@@ -189,9 +204,18 @@ jobs:
               done
 
             find "$BASE_DIR" -maxdepth 1 -type d -name 'legacy-build-*' -exec rm -rf -- {} +
-            find "$BASE_DIR/incoming" -maxdepth 1 -type f -name '*.tar.gz' -delete
+            find "$BASE_DIR/incoming" -maxdepth 1 -type f -name '*.tar.gz' -delete 2>/dev/null || true
             rm -f -- "$BASE_DIR/blog-build.tar.gz"
 
-            echo "已清理旧构建缓存，当前保留版本: $CURRENT_RELEASE"
+            docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+            docker image rm "$IMAGE" >/dev/null 2>&1 || true
+            docker image ls --format '{{.Repository}}:{{.Tag}}' |
+              awk '$0 ~ /^(blog|ghcr\.io\/hhhh-wang\/blog):/' |
+              while IFS= read -r old_image; do
+                [ -n "$old_image" ] && docker image rm "$old_image" >/dev/null 2>&1 || true
+              done
+            docker builder prune -af >/dev/null 2>&1 || true
 
+            echo "已切换到镜像版本: $RELEASE_ID"
             echo "OpenResty 已统一接管 80/443，博客容器已移除，HTTP=$HTTP_STATUS HTTPS=$HTTPS_STATUS"
+            docker system df || true
