@@ -67,18 +67,6 @@ jobs:
           cache-from: type=gha,scope=blog-image
           cache-to: type=gha,scope=blog-image,mode=max
 
-      - name: 将博客镜像设为公开
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          curl --fail-with-body --silent --show-error \
-            -X PATCH \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "${GITHUB_API_URL}/user/packages/container/blog" \
-            -d '{"visibility":"public"}'
-
       - name: 从镜像部署静态站点并刷新 OpenResty
         uses: appleboy/ssh-action@v1.2.0
         env:
