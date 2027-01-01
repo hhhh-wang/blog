@@ -169,4 +169,34 @@ jobs:
               docker rm blog >/dev/null 2>&1 || true
             fi
 
+            CURRENT_RELEASE="$(readlink -f "$BASE_DIR/build")"
+            case "$CURRENT_RELEASE" in
+              "$BASE_DIR/releases/"*) ;;
+              *)
+                echo "当前生效目录不在 releases 目录内，停止清理: $CURRENT_RELEASE" >&2
+                exit 1
+                ;;
+            esac
+            test -d "$CURRENT_RELEASE"
+
+            find "$BASE_DIR/releases" -mindepth 1 -maxdepth 1 -type d -print0 |
+              while IFS= read -r -d '' release_dir; do
+                if [ "$release_dir" = "$CURRENT_RELEASE" ]; then
+                  continue
+                fi
+                case "$release_dir" in
+                  "$BASE_DIR/releases/"*) rm -rf -- "$release_dir" ;;
+                  *)
+                    echo "拒绝清理 releases 目录外的路径: $release_dir" >&2
+                    exit 1
+                    ;;
+                esac
+              done
+
+            find "$BASE_DIR" -maxdepth 1 -type d -name 'legacy-build-*' -exec rm -rf -- {} +
+            find "$BASE_DIR/incoming" -maxdepth 1 -type f -name '*.tar.gz' -delete
+            rm -f -- "$BASE_DIR/blog-build.tar.gz"
+
+            echo "已清理旧构建缓存，当前保留版本: $CURRENT_RELEASE"
+
             echo "OpenResty 已统一接管 80/443，博客容器已移除，HTTP=$HTTP_STATUS HTTPS=$HTTPS_STATUS"

@@ -1,0 +1,70 @@
+name: 清理服务器构建缓存
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 清理服务器重复构建缓存
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script_stop: true
+          command_timeout: 15m
+          script: |
+            set -eu
+
+            BASE_DIR="/model/blog"
+            RELEASES_DIR="$BASE_DIR/releases"
+            INCOMING_DIR="$BASE_DIR/incoming"
+
+            test -d "$BASE_DIR"
+            test -d "$RELEASES_DIR"
+            test -L "$BASE_DIR/build"
+
+            CURRENT_RELEASE="$(readlink -f "$BASE_DIR/build")"
+            case "$CURRENT_RELEASE" in
+              "$RELEASES_DIR/"*) ;;
+              *)
+                echo "当前生效目录不在 releases 目录内，停止清理: $CURRENT_RELEASE" >&2
+                exit 1
+                ;;
+            esac
+            test -d "$CURRENT_RELEASE"
+
+            echo "清理前磁盘占用"
+            du -sh "$BASE_DIR" "$RELEASES_DIR" "$INCOMING_DIR" 2>/dev/null || true
+            echo "清理前 release 目录"
+            find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -print
+
+            find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -print0 |
+              while IFS= read -r -d '' release_dir; do
+                if [ "$release_dir" = "$CURRENT_RELEASE" ]; then
+                  continue
+                fi
+                case "$release_dir" in
+                  "$RELEASES_DIR/"*) rm -rf -- "$release_dir" ;;
+                  *)
+                    echo "拒绝清理 releases 目录外的路径: $release_dir" >&2
+                    exit 1
+                    ;;
+                esac
+              done
+
+            find "$BASE_DIR" -maxdepth 1 -type d -name 'legacy-build-*' -exec rm -rf -- {} +
+            find "$INCOMING_DIR" -maxdepth 1 -type f -name '*.tar.gz' -delete
+            rm -f -- "$BASE_DIR/blog-build.tar.gz"
+
+            echo "清理后 release 目录"
+            find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -print
+            echo "当前生效版本: $CURRENT_RELEASE"
+            echo "清理后磁盘占用"
+            du -sh "$BASE_DIR" "$RELEASES_DIR" "$INCOMING_DIR" 2>/dev/null || true
