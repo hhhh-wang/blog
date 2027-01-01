@@ -171,7 +171,7 @@ jobs:
 
             CURRENT_RELEASE="$(readlink -f "$BASE_DIR/build")"
             case "$CURRENT_RELEASE" in
-              "$BASE_DIR/releases/"*) ;;
+              "$BASE_DIR/releases/"*) : ;;
               *)
                 echo "当前生效目录不在 releases 目录内，停止清理: $CURRENT_RELEASE" >&2
                 exit 1
