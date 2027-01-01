@@ -86,19 +86,30 @@ jobs:
             --title "博客部署镜像 $GITHUB_SHA" \
             --notes "由 GitHub Actions 构建的博客部署镜像归档"
 
+      - name: 上传部署镜像归档到服务器
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          source: blog-image.tar.gz
+          target: /model/blog/incoming
+          overwrite: true
+          command_timeout: 20m
+
       - name: 从镜像部署静态站点并刷新 OpenResty
         uses: appleboy/ssh-action@v1.2.0
         env:
           RELEASE_ID: ${{ github.sha }}
           IMAGE: ghcr.io/${{ github.repository_owner }}/blog:sha-${{ github.sha }}
           IMAGE_ARCHIVE: /model/blog/incoming/blog-image.tar.gz
-          DEPLOY_URL: https://github.com/${{ github.repository }}/releases/download/blog-deploy/blog-image.tar.gz
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SERVER_PORT }}
-          envs: RELEASE_ID,IMAGE,IMAGE_ARCHIVE,DEPLOY_URL,SITE_CONFIG_B64
+          envs: RELEASE_ID,IMAGE,IMAGE_ARCHIVE,SITE_CONFIG_B64
           script_stop: true
           command_timeout: 20m
           script: |
@@ -111,7 +122,6 @@ jobs:
             RELEASE_ID="${RELEASE_ID:?缺少提交版本号}"
             IMAGE="${IMAGE:?缺少博客镜像地址}"
             IMAGE_ARCHIVE="${IMAGE_ARCHIVE:?缺少镜像归档路径}"
-            DEPLOY_URL="${DEPLOY_URL:?缺少镜像下载地址}"
             RELEASE_DIR="$BASE_DIR/releases/$RELEASE_ID"
             TEMP_DIR="$BASE_DIR/releases/.$RELEASE_ID.tmp"
             CONTAINER_NAME="blog-image-$RELEASE_ID"
@@ -129,12 +139,7 @@ jobs:
             }
             trap cleanup_image_extract EXIT
 
-            rm -f "$IMAGE_ARCHIVE"
             rm -rf "$PART_DIR"
-            curl --http1.1 --fail --silent --show-error --location \
-              --retry 8 --retry-all-errors --retry-delay 5 --retry-connrefused \
-              --connect-timeout 30 --speed-time 60 --speed-limit 1024 \
-              --max-time 1800 "$DEPLOY_URL" -o "$IMAGE_ARCHIVE"
             test -s "$IMAGE_ARCHIVE"
             docker load < "$IMAGE_ARCHIVE" >/dev/null
             docker image inspect "$IMAGE" >/dev/null
