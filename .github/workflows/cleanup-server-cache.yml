@@ -58,8 +58,15 @@ jobs:
             find "$INCOMING_DIR" -maxdepth 1 -type f -name '*.tar.gz' -delete
             rm -f -- "$BASE_DIR/blog-build.tar.gz"
 
+            echo "清理 Docker 构建缓存"
+            if command -v docker >/dev/null 2>&1; then
+              docker builder prune -af
+              docker system df || true
+            fi
+
             echo "清理后 release 目录"
             find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -print
             echo "当前生效版本: $CURRENT_RELEASE"
             echo "清理后磁盘占用"
             du -sh "$BASE_DIR" "$RELEASES_DIR" "$INCOMING_DIR" 2>/dev/null || true
+            df -hT /
