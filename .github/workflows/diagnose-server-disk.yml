@@ -1,0 +1,62 @@
+name: 诊断服务器磁盘占用
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 只读检查服务器磁盘占用
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          script_stop: true
+          command_timeout: 15m
+          script: |
+            set -eu
+
+            echo '===== 文件系统总览 ====='
+            df -hT /
+
+            echo '===== 根目录一级占用 ====='
+            du -x -h --max-depth=1 / 2>/dev/null | sort -h
+
+            for TARGET in /model /var /opt /root /home /data /www /wwwroot /usr/local; do
+              if [ -d "$TARGET" ]; then
+                echo "===== $TARGET 一级占用 ====="
+                du -x -h --max-depth=1 "$TARGET" 2>/dev/null | sort -h | tail -n 30
+              fi
+            done
+
+            echo '===== Docker 总体占用 ====='
+            if command -v docker >/dev/null 2>&1; then
+              docker system df || true
+              docker system df -v || true
+              echo '===== Docker 容器大小 ====='
+              docker ps -a --size || true
+            fi
+
+            echo '===== 常见 Docker 与面板目录 ====='
+            for TARGET in /var/lib/docker /var/lib/containerd /opt/1panel /opt/1panel/apps /model; do
+              if [ -d "$TARGET" ]; then
+                du -x -h --max-depth=2 "$TARGET" 2>/dev/null | sort -h | tail -n 40
+              fi
+            done
+
+            echo '===== 系统日志与缓存 ====='
+            journalctl --disk-usage 2>/dev/null || true
+            for TARGET in /var/log /var/cache /root/.cache /tmp; do
+              if [ -d "$TARGET" ]; then
+                du -x -h --max-depth=2 "$TARGET" 2>/dev/null | sort -h | tail -n 30
+              fi
+            done
+
+            echo '===== 根分区大文件，超过 500M ====='
+            find / -xdev -type f -size +500M -printf '%s %p\n' 2>/dev/null | sort -n | tail -n 80 | numfmt --field=1 --to=iec 2>/dev/null || true
