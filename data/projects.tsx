@@ -2,7 +2,7 @@ export const projects: Project[] = [
     {
         title: '变量人生的小站',
         description: '🦖 基于 Docusaurus 静态网站生成器实现个人博客',
-        preview: 'https://bianliangrensheng.cn/gImage/title/blog-index.png',
+        preview: '/img/project-covers/blog-platform.png',
         website: 'https://bianliangrensheng.cn',
         ip: 'https://bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/blog',
@@ -12,7 +12,7 @@ export const projects: Project[] = [
     {
         title: '省心租房小程序',
         description: '🍋 使用Uni-app、Vue3 构建的高效租房小程序',
-        preview: 'https://bianliangrensheng.cn/gImage/title/rent-ease-index.png',
+        preview: '/img/project-covers/rent-ease.png',
         website: 'https://rent-app.bianliangrensheng.cn',
         ip: 'https://rent-app.bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/rent-ease',
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     {
         title: '省心租房后台管理系统',
         description: '🎁基于 SpringBoot、SpringMVC、Mybatis 框架，可用于所有的Web应用程序（暂时下架）',
-        preview: 'https://bianliangrensheng.cn/gImage/title/rent-ease-admin-index.png',
+        preview: '/img/project-covers/rent-ease-admin.png',
         website: 'https://rent-ease-admin.bianliangrensheng.cn',
         ip: 'https://rent-ease-admin.bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/rent-ease-admin',
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     {
         title: '轻量级 React Admin 中后台模板',
         description: '📦 为开发者提供的轻量级、易上手且可扩展的后台管理解决方案，基于 React 18 hooks 构建，后端使用 NestJS、TypeORM',
-        preview: 'https://bianliangrensheng.cn/gImage/title/analysis2.png',
+        preview: '/img/project-covers/react-admin.png',
         website: 'https://sapling-react.bianliangrensheng.cn/#/login',
         ip: 'https://sapling-react.bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/react-admin',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     {
         title: '萌爪联盟抓娃娃机',
         description: '🎮 线上抓娃娃机互动平台，让用户随时随地体验抓娃娃的乐趣',
-        preview: 'https://bianliangrensheng.cn/gImage/title/mengzhua-lianmeng.png',
+        preview: '/img/project-covers/claw-machine.png',
         website: 'https://qnsharing.com',
         ip: 'https://qnsharing.com',
         source: null,
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     {
         title: '健康饮食',
         description: '🥗 基于Uni-app、Vue3构建的饮食管理小程序（还在开发中，有一些明显的BUG会在后续修复）',
-        preview: 'https://bianliangrensheng.cn/gImage/title/health-bite-cover.png',
+        preview: '/img/project-covers/health-bite.png',
         website: 'https://lite-calorie.bianliangrensheng.cn',
         ip: 'https://lite-calorie.bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/health-bite',
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     {
         title: '健康饮食后端服务',
         description: '🍽️ 基于SpringBoot构建的饮食管理系统后端与API，包含饮食数据分析、营养计算等功能，接入支付与AI，同步编写软件著作权（最近比较忙还没有来得及部署）',
-        preview: 'https://bianliangrensheng.cn/gImage/title/health-bite-backend.png',
+        preview: '/img/project-covers/health-bite-backend.png',
         website: 'https://health-bite-api.bianliangrensheng.cn',
         ip: 'https://health-bite-admin.bianliangrensheng.cn',
         source: 'https://github.com/hhhh-wang/health-bite-admin',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     {
         title: 'Boss慧眼',
         description: '👀 一款帮助求职者提高简历投递效率的Chrome插件，可以过滤掉不在线的HR，提高沟通效率',
-        preview: 'https://bianliangrensheng.cn/gImage/title/boss-huiyan.png',
+        preview: '/img/project-covers/boss-huiyan.png',
         website: 'https://github.com/hhhh-wang/boss-huiyan',
         ip: 'https://github.com/hhhh-wang/boss-huiyan',
         source: 'https://github.com/hhhh-wang/boss-huiyan',
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     {
         title: '专注自习室',
         description: '⏱️ 基于番茄工作法的时间管理工具，帮助用户提高工作效率和专注力',
-        preview: 'https://bianliangrensheng.cn/gImage/title/study-room.png',
+        preview: '/img/project-covers/focus-study-room.png',
         website: 'https://bianliangrensheng.cn/focus-study-room',
         ip: 'https://bianliangrensheng.cn/focus-study-room',
         source: 'https://github.com/hhhh-wang/blog',

@@ -66,7 +66,7 @@ React 是一个用于`构建(动态显示)用户界面`的 JavaScript 库。
 
 ### 基本使用步骤
 
-![image-20250330114844257](https://bianliangrensheng.cn/gImage/content/image-20250330114844257.png)
+![image-20250330114844257](/img/article-illustration.svg)
 
 1. 引入两个JS文件（ 注意引入顺序 ）
 
@@ -106,7 +106,7 @@ React 是一个用于`构建(动态显示)用户界面`的 JavaScript 库。
 
 ### 特殊属性
 
-![image-20250330114859534](https://bianliangrensheng.cn/gImage/content/image-20250330114859534.png)
+![image-20250330114859534](/img/article-illustration.svg)
 
 - class  ==》 className
 
@@ -123,7 +123,7 @@ const element = React.createElement(
 
 ### 再来个复杂点的
 
-![image-20250330114909627](https://bianliangrensheng.cn/gImage/content/image-20250330114909627.png)
+![image-20250330114909627](/img/article-illustration.svg)
 
 ```javascript
 const title = '北京疫情'
@@ -294,7 +294,7 @@ ReactDOM.render(vDom, document.getElementById('root'))
 > ]
 > ```
 
-![image-20250330115011063](https://bianliangrensheng.cn/gImage/content/image-20250330115011063.png)
+![image-20250330115011063](/img/article-illustration.svg)
 
 ```jsx
 const courses = [
@@ -410,13 +410,13 @@ const list = [
 ]
 ```
 
-![image-20250330115235392](https://bianliangrensheng.cn/gImage/content/image-20250330115235392.png)
+![image-20250330115235392](/img/article-illustration.svg)
 
 ## React的组件
 
-![image-20250330115241576](https://bianliangrensheng.cn/gImage/content/image-20250330115241576.png)
+![image-20250330115241576](/img/article-illustration.svg)
 
-![image-20250330115251478](https://bianliangrensheng.cn/gImage/content/image-20250330115251478.png)
+![image-20250330115251478](/img/article-illustration.svg)
 
 组件允许你将 UI 拆分为独立可复用的代码片段，包括JS/CSS/IMG等。
 
@@ -565,7 +565,7 @@ ReactDom.render(<App />, document.getElementById('root'))
       - 不能直接更新state数据
       - 必须 this.setState({ 要修改的属性数据 })
 ```
-![image-20250330115313040](https://bianliangrensheng.cn/gImage/content/image-20250330115313040.png)
+![image-20250330115313040](/img/article-illustration.svg)
 
 ```javascript
 class StateTest extends React.Component {
@@ -613,7 +613,7 @@ class StateTest extends React.Component {
 > 🔍 **原因**: 事件回调都不是组件对象调用的, 都是事件触发后,直接调用的,
 >            class中所有方法都使用严格模式, 所以方法中的this就是undefined
 
-![image-20250330115414665](https://bianliangrensheng.cn/gImage/content/image-20250330115414665.png)
+![image-20250330115414665](/img/article-illustration.svg)
 
 - 基础代码：组件的虚拟DOM
 
@@ -736,7 +736,7 @@ props的特点:
 | 展开运算符 | 可以通过...运算符来将对象的多个属性分别传入子组件 |
 | 动态更新 | 如果父组件传入的是动态的state数据, 父组件更新state, 子组件也会更新 |
 
-![image-20250330115433398](https://bianliangrensheng.cn/gImage/content/image-20250330115433398.png)
+![image-20250330115433398](/img/article-illustration.svg)
 
 - 子组件
 
@@ -845,7 +845,7 @@ static defaultProps = {
 
 生命周期图谱: https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/
 
-![image-20250330140051127](https://bianliangrensheng.cn/gImage/content/image-20250330140051127.png)
+![image-20250330140051127](/img/article-illustration.svg)
 
 ### 生命周期三大阶段
 
@@ -923,7 +923,7 @@ static defaultProps = {
 
 
 
-![image-20250330140430646](https://bianliangrensheng.cn/gImage/content/image-20250330140430646.png)
+![image-20250330140430646](/img/article-illustration.svg)
 
 
 
@@ -946,7 +946,7 @@ static defaultProps = {
 >
 > 可以多次调用, 产生多个状态数据
 
-![image-20250330140444246](https://bianliangrensheng.cn/gImage/content/image-20250330140444246.png)
+![image-20250330140444246](/img/article-illustration.svg)
 
 ```javascript
 import React from 'react'
@@ -1133,7 +1133,7 @@ useRef 的作用：用于获取 DOM元素
 </form>
 ```
 
-![image-20250330140459756](https://bianliangrensheng.cn/gImage/content/image-20250330140459756.png)
+![image-20250330140459756](/img/article-illustration.svg)
 
 ```js
 import React, { useRef } from 'react'
@@ -1347,13 +1347,13 @@ export default function FormTest3 () {
 >祖孙间通信
 >兄弟间通信
 
-![image-20250330140554644](https://bianliangrensheng.cn/gImage/content/image-20250330140554644.png)
+![image-20250330140554644](/img/article-illustration.svg)
 
 
 
 
 
-![image-20250330140606618](https://bianliangrensheng.cn/gImage/content/image-20250330140606618.png)
+![image-20250330140606618](/img/article-illustration.svg)
 
 ### context  (了解)
 
@@ -1361,7 +1361,7 @@ export default function FormTest3 () {
 >
 >一般应用中不使用, 但一些插件库内部会使用context封装, 如: react-redux
 
-![image-20250330140612017](https://bianliangrensheng.cn/gImage/content/image-20250330140612017.png)
+![image-20250330140612017](/img/article-illustration.svg)
 
 
 
@@ -1405,7 +1405,7 @@ export default function FormTest3 () {
 >pubsub-js是一个用JS编写的库。
 >利用订阅发布模式, 当一个组件的状态发生了变化，可以通知其他任意组件更新这些变化
 
-![image-20250330140621164](https://bianliangrensheng.cn/gImage/content/image-20250330140621164.png)
+![image-20250330140621164](/img/article-illustration.svg)
 
 **实现:**
 

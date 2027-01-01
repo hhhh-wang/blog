@@ -350,7 +350,7 @@ public class User {
 }
 ```
 
-![validation](https://bianliangrensheng.cn/gImage/content/validation.png)
+![validation](/img/article-illustration.svg)
 
 上图展示了使用ApiFox测试带有@Validated校验的接口时的实际效果。当请求参数不符合校验规则时，系统会返回详细的错误信息，包括字段名称和具体的错误原因。这种友好的错误提示不仅方便前端开发人员快速定位问题，也提升了用户体验。在实际开发中，合理的数据校验可以大大减少因参数错误导致的系统异常，提高系统的健壮性和可维护性。
 

@@ -159,7 +159,7 @@ async function blogPluginEnhanced(context, options) {
 
 提交成功后，你会看到类似下面的响应：
 
-![IndexNow提交成功截图](https://bianliangrensheng.cn/gImage/content/submitIndexNowSuccessfully.png)
+![IndexNow提交成功截图](/img/article-illustration.svg)
 
 ### 4.2 验证机制
 1. 搜索引擎收到提交请求后，会先验证 key 文件

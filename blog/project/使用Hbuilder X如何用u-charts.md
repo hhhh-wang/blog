@@ -99,7 +99,7 @@ date: 2025-04-04
 
 下面是一个使用u-charts实现雷达图的基础示例：
 
-![radar-chart](https://bianliangrensheng.cn/gImage/content/radar-chart.png)
+![radar-chart](/img/article-illustration.svg)
 
 ```vue
 <template>  
@@ -287,7 +287,7 @@ methods: {
 
 下面是一个实际应用中的营养数据曲线图表组件，使用TypeScript封装，支持自定义渐变色：
 
-![curve-chart](https://bianliangrensheng.cn/gImage/content/curve-chart.png)
+![curve-chart](/img/article-illustration.svg)
 
 ```vue
 <template>

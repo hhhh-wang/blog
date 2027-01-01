@@ -79,7 +79,7 @@ export default function FloatChat() {
         onClick={() => setIsOpen(true)}
       >
         <img
-          src="https://bianliangrensheng.cn/gImage/title/customer-service-beauty.jpg"
+          src="/img/blog-covers/ai-customer-service-assistant.png"
           alt="客服"
           className="w-16 h-16 rounded-full shadow-lg border-2 border-blue-100 hover:border-blue-200"
         />

@@ -17,10 +17,10 @@ const FEATURES = [
 ]
 
 const SCREENSHOTS = [
-  { src: 'https://bianliangrensheng.cn/gImage/content/qingka-app-recognize.png', caption: '智能食物识别' },
-  { src: 'https://bianliangrensheng.cn/gImage/content/qingka-ai.png', caption: '详细营养分析' },
-  { src: 'https://bianliangrensheng.cn/gImage/content/qingka-meal-details.png', caption: '健康数据追踪' },
-  { src: 'https://bianliangrensheng.cn/gImage/content/qingka-data.png', caption: '全面数据统计' },
+  { src: '/img/article-illustration.svg', caption: '智能食物识别' },
+  { src: '/img/article-illustration.svg', caption: '详细营养分析' },
+  { src: '/img/article-illustration.svg', caption: '健康数据追踪' },
+  { src: '/img/article-illustration.svg', caption: '全面数据统计' },
 ]
 
 const FAQS = [
@@ -128,7 +128,7 @@ export default function QingkaDownloadPage() {
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             <AppImage
-              src="https://bianliangrensheng.cn/gImage/content/qingka-home.png"
+              src="/img/article-illustration.svg"
               alt="轻卡记应用截图"
               wrapperClassName={`${styles.heroImage} mx-auto aspect-[3/4] w-full max-w-xs rounded-2xl border border-solid border-border shadow-blog`}
               className="h-full w-full rounded-2xl object-cover"
@@ -201,7 +201,7 @@ export default function QingkaDownloadPage() {
               <p className="mb-4 mt-1 text-xs text-secondary">随时随地记录健康数据</p>
               <div className="rounded-xl border border-solid border-border bg-background p-2">
                 <AppImage
-                  src="https://bianliangrensheng.cn/gImage/content/qingka-miniprogram-code.jpg"
+                  src="/img/article-illustration.svg"
                   alt="微信小程序码"
                   icon="ri:qr-code-line"
                   wrapperClassName="h-40 w-40 rounded-xl border border-solid border-border bg-background p-2"

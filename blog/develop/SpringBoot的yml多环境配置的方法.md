@@ -289,7 +289,7 @@ docker run -e "SPRING_PROFILES_ACTIVE=prod" \
 
 下面是一个饮食健康管理的多环境配置示例，展示如何处理不同环境的特殊需求：
 
-![image-20250331200955807](https://bianliangrensheng.cn/gImage/content/image-20250331200955807.png)
+![image-20250331200955807](/img/article-illustration.svg)
 
 ###  主配置文件（application.yml）
 

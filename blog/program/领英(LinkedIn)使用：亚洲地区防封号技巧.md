@@ -133,7 +133,7 @@ Sincerely,
 [你的姓名]
 [在此附上身份证明材料]
 ```
-![领英申诉成功回复](https://bianliangrensheng.cn/gImage/content/lingyingshensuhuifu.png)
+![领英申诉成功回复](/img/article-illustration.svg)
 
 ### 🐦 二、通过Twitter寻求帮助
 

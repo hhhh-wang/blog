@@ -22,7 +22,7 @@ const social: Social = {
     github: 'https://github.com/hhhh-wang',
     douyin: 'https://www.douyin.com/user/MS4wLjABAAAAfya1GxT921obJvCFCvTPDnYrjnXgbMGF6LAKaCVejQQtf7GfuGZnbBm8WQNLAmcM',
     juejin: 'https://juejin.cn/user/3120872724108442',
-    wx: 'https://bianliangrensheng.cn/gImage/title/wechat.png',
+    wx: '/img/wechat-placeholder.svg',
     // qq: 'https://img..cn/qq.png',
     zhihu: 'https://zhihu.com/people/bianliangrensheng',
     // cloudmusic: 'https://music.163.com/#/user/home?',

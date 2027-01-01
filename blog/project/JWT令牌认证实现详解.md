@@ -344,7 +344,7 @@ public class SecurityConfig {
    Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
    ```
 
-   ![image-20250324212434422](https://bianliangrensheng.cn/gImage/content/jwt-authentication1.png)
+   ![image-20250324212434422](/img/article-illustration.svg)
 
    
 
@@ -354,7 +354,7 @@ public class SecurityConfig {
    LoginUser loginUser = tokenService.getLoginUser(request);
    ```
 
-   ![image-20250324213120088](https://bianliangrensheng.cn/gImage/content/jwt-authentication2.png)
+   ![image-20250324213120088](/img/article-illustration.svg)
 
    
 
@@ -372,7 +372,7 @@ public class SecurityConfig {
    LoginUser user = redisCache.getCacheObject(userKey);
    ```
 
-   ![image-20250324214024966](https://bianliangrensheng.cn/gImage/content/jwt-authentication3.png)
+   ![image-20250324214024966](/img/article-illustration.svg)
 
    
 
@@ -393,7 +393,7 @@ public class SecurityConfig {
    chain.doFilter(request, response);
    ```
 
-![image-20250324214734086](https://bianliangrensheng.cn/gImage/content/jwt-authentication4.png)
+![image-20250324214734086](/img/article-illustration.svg)
 
 > 在一次性能测试中，我们发现JWT验证的平均耗时仅为2.3ms，比传统的数据库查询认证(约15ms)快了近7倍，这在高并发场景下尤为重要。
 

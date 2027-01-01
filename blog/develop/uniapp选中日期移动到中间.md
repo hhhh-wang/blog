@@ -38,7 +38,7 @@ date: 2025-03-12
 
 下面是组件的实际运行效果，可以看到日期项的平滑滚动和自动居中效果：
 
-![日期选择器滚动效果](https://bianliangrensheng.cn/gImage/content/select-move%20-center.gif)
+![日期选择器滚动效果](/img/article-illustration.svg)
 
 ## 2. 技术栈
 
