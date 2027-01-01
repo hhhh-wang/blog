@@ -131,43 +131,10 @@ jobs:
 
             rm -f "$IMAGE_ARCHIVE"
             rm -rf "$PART_DIR"
-            mkdir -p "$PART_DIR"
-            TOTAL_BYTES="$(curl --fail --silent --show-error --location --head --max-time 60 "$DEPLOY_URL" |
-              awk 'tolower($1) == "content-length:" { gsub("\r", "", $2); size = $2 } END { print size }')"
-            case "$TOTAL_BYTES" in
-              ''|*[!0-9]*)
-                echo "无法读取镜像归档大小" >&2
-                exit 1
-                ;;
-            esac
-
-            PART_COUNT=16
-            DOWNLOAD_PIDS=()
-            for part in $(seq 0 $((PART_COUNT - 1))); do
-              START=$((part * TOTAL_BYTES / PART_COUNT))
-              END=$(((part + 1) * TOTAL_BYTES / PART_COUNT - 1))
-              EXPECTED_BYTES=$((END - START + 1))
-              PART_FILE="$PART_DIR/part-$part"
-              (
-                curl --fail --silent --show-error --location \
-                  --retry 5 --retry-delay 5 --retry-connrefused \
-                  --connect-timeout 30 --max-time 900 \
-                  --range "$START-$END" "$DEPLOY_URL" -o "$PART_FILE"
-                ACTUAL_BYTES="$(stat -c '%s' "$PART_FILE")"
-                test "$ACTUAL_BYTES" -eq "$EXPECTED_BYTES"
-              ) &
-              DOWNLOAD_PIDS+=("$!")
-            done
-
-            DOWNLOAD_FAILED=0
-            for download_pid in "${DOWNLOAD_PIDS[@]}"; do
-              if ! wait "$download_pid"; then
-                DOWNLOAD_FAILED=1
-              fi
-            done
-            test "$DOWNLOAD_FAILED" -eq 0
-            cat "$PART_DIR"/part-* > "$IMAGE_ARCHIVE"
-            test "$(stat -c '%s' "$IMAGE_ARCHIVE")" -eq "$TOTAL_BYTES"
+            curl --http1.1 --fail --silent --show-error --location \
+              --retry 8 --retry-all-errors --retry-delay 5 --retry-connrefused \
+              --connect-timeout 30 --speed-time 60 --speed-limit 1024 \
+              --max-time 1800 "$DEPLOY_URL" -o "$IMAGE_ARCHIVE"
             test -s "$IMAGE_ARCHIVE"
             docker load < "$IMAGE_ARCHIVE" >/dev/null
             docker image inspect "$IMAGE" >/dev/null
