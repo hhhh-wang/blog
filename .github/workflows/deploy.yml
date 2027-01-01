@@ -170,13 +170,10 @@ jobs:
             fi
 
             CURRENT_RELEASE="$(readlink -f "$BASE_DIR/build")"
-            case "$CURRENT_RELEASE" in
-              "$BASE_DIR/releases/"*) : ;;
-              *)
-                echo "当前生效目录不在 releases 目录内，停止清理: $CURRENT_RELEASE" >&2
-                exit 1
-                ;;
-            esac
+            if [ "${CURRENT_RELEASE#${BASE_DIR}/releases/}" = "$CURRENT_RELEASE" ]; then
+              echo "当前生效目录不在 releases 目录内，停止清理: $CURRENT_RELEASE" >&2
+              exit 1
+            fi
             test -d "$CURRENT_RELEASE"
 
             find "$BASE_DIR/releases" -mindepth 1 -maxdepth 1 -type d -print0 |
@@ -184,13 +181,11 @@ jobs:
                 if [ "$release_dir" = "$CURRENT_RELEASE" ]; then
                   continue
                 fi
-                case "$release_dir" in
-                  "$BASE_DIR/releases/"*) rm -rf -- "$release_dir" ;;
-                  *)
-                    echo "拒绝清理 releases 目录外的路径: $release_dir" >&2
-                    exit 1
-                    ;;
-                esac
+                if [ "${release_dir#${BASE_DIR}/releases/}" = "$release_dir" ]; then
+                  echo "拒绝清理 releases 目录外的路径: $release_dir" >&2
+                  exit 1
+                fi
+                rm -rf -- "$release_dir"
               done
 
             find "$BASE_DIR" -maxdepth 1 -type d -name 'legacy-build-*' -exec rm -rf -- {} +
