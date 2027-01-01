@@ -21,7 +21,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/* \
   && find /app/build/img/blog-covers /app/build/img/project-covers \
     -type f -name '*.png' -print0 \
-    | xargs -0 -r pngquant --quality=85-95 --speed 1 --skip-if-larger --ext .png --force
+    | xargs -0 -r pngquant --quality=85-95 --speed 1 --skip-if-larger --ext .png --force || true
 
 FROM alpine:3.21
 
