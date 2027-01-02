@@ -537,11 +537,15 @@ a.about-link:hover {
 .homeContent {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(248, 250, 252, 0.78), rgba(248, 250, 252, 0.98));
+  background:
+    linear-gradient(180deg, rgba(239, 246, 255, 0.74), rgba(248, 252, 255, 0.9) 48%, rgba(236, 248, 255, 0.82)),
+    radial-gradient(circle at 72% 16%, rgba(14, 165, 233, 0.12), transparent 24rem);
 }
 
 html[data-theme='dark'] .homeContent {
-  background: linear-gradient(180deg, rgba(11, 18, 32, 0.72), rgba(11, 18, 32, 0.98));
+  background:
+    linear-gradient(180deg, rgba(12, 29, 56, 0.74), rgba(11, 18, 32, 0.92) 48%, rgba(7, 31, 50, 0.84)),
+    radial-gradient(circle at 72% 16%, rgba(14, 165, 233, 0.12), transparent 24rem);
 }
 
 .homeContent::before {
@@ -680,6 +684,12 @@ html[data-theme='dark'] .homeContent {
   --site-ink: #14213d;
   --site-muted: #64748b;
   --site-shadow-soft: 0 20px 70px rgba(37, 99, 235, 0.12);
+  --site-page-gradient:
+    radial-gradient(circle at 8% 4%, rgba(59, 130, 246, 0.2), transparent 25rem),
+    radial-gradient(circle at 92% 12%, rgba(14, 165, 233, 0.16), transparent 28rem),
+    linear-gradient(135deg, #edf5ff 0%, #f6faff 42%, #edf9ff 100%);
+  --site-page-gradient-soft:
+    linear-gradient(180deg, rgba(239, 246, 255, 0.86), rgba(248, 252, 255, 0.72) 46%, rgba(236, 248, 255, 0.9));
   --docusaurus-highlighted-code-line-bg: rgba(37, 99, 235, 0.1);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -717,16 +727,21 @@ html[data-theme='dark'] {
   --site-ink: #f5f8ff;
   --site-muted: #94a3b8;
   --site-shadow-soft: 0 20px 70px rgba(2, 8, 23, 0.34);
+  --site-page-gradient:
+    radial-gradient(circle at 8% 4%, rgba(37, 99, 235, 0.26), transparent 26rem),
+    radial-gradient(circle at 92% 12%, rgba(14, 165, 233, 0.18), transparent 30rem),
+    linear-gradient(135deg, #0b1730 0%, #0d1c38 46%, #09243b 100%);
+  --site-page-gradient-soft:
+    linear-gradient(180deg, rgba(12, 29, 56, 0.92), rgba(11, 18, 32, 0.74) 48%, rgba(7, 31, 50, 0.92));
   --docusaurus-highlighted-code-line-bg: rgba(120, 166, 255, 0.15);
 }
 
 html,
 body {
   min-width: 320px;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.08), transparent 26rem),
-    radial-gradient(circle at 90% 18%, rgba(14, 165, 233, 0.07), transparent 24rem),
-    var(--content-background);
+  background: var(--site-page-gradient);
+  background-attachment: fixed;
+  background-size: 100% 100%;
   color: var(--ifm-text-color);
 }
 
@@ -829,15 +844,11 @@ a:hover {
   position: relative;
   isolation: isolate;
   min-height: calc(100vh - var(--ifm-navbar-height));
-  background:
-    linear-gradient(180deg, rgba(248, 250, 252, 0.3), transparent 20rem),
-    radial-gradient(circle at 80% 0%, rgba(37, 99, 235, 0.05), transparent 27rem);
+  background: var(--site-page-gradient-soft);
 }
 
 html[data-theme='dark'] .site-page-shell {
-  background:
-    linear-gradient(180deg, rgba(11, 18, 32, 0.45), transparent 20rem),
-    radial-gradient(circle at 80% 0%, rgba(120, 166, 255, 0.06), transparent 27rem);
+  background: var(--site-page-gradient-soft);
 }
 
 .site-page-shell::before {
@@ -867,6 +878,12 @@ html[data-theme='dark'] .site-page-shell {
   box-sizing: border-box;
   margin: 0 auto;
   padding: 28px 28px 88px;
+  background: linear-gradient(180deg, rgba(239, 246, 255, 0.32), rgba(248, 252, 255, 0.08));
+  border-radius: 0 0 36px 36px;
+}
+
+html[data-theme='dark'] .blogLayoutShell {
+  background: linear-gradient(180deg, rgba(30, 64, 175, 0.14), rgba(11, 18, 32, 0.08));
 }
 
 .blogLayoutShell .row {

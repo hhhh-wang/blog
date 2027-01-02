@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title description">
+  <title id="title">AI development</title>
+  <desc id="description">An AI chip connected to a code editor and development workflow</desc>
+  <defs>
+    <linearGradient id="chipGradient" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#12affa" />
+      <stop offset="1" stop-color="#6c63ff" />
+    </linearGradient>
+    <linearGradient id="glowGradient" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e8f8ff" />
+      <stop offset="1" stop-color="#f1edff" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3f3d56" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <path d="M77 433c0-9 7-16 16-16h614c9 0 16 7 16 16s-7 16-16 16H93c-9 0-16-7-16-16Z" fill="#e6e6e6" />
+  <path d="M75 434c0 5 4 9 9 9h632c5 0 9-4 9-9" fill="none" stroke="#3f3d56" stroke-linecap="round" stroke-width="3" opacity="0.16" />
+
+  <circle cx="230" cy="244" r="154" fill="url(#glowGradient)" />
+  <circle cx="230" cy="244" r="126" fill="#fff" opacity="0.7" />
+
+  <g stroke="#12affa" stroke-linecap="round" stroke-width="6">
+    <path d="M112 184h-28" />
+    <path d="M112 244H70" />
+    <path d="M112 304H84" />
+    <path d="M348 184h28" />
+    <path d="M348 244h42" />
+    <path d="M348 304h28" />
+    <path d="M168 126V98" />
+    <path d="M230 126V82" />
+    <path d="M292 126V98" />
+    <path d="M168 362v28" />
+    <path d="M230 362v44" />
+    <path d="M292 362v28" />
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="112" y="126" width="236" height="236" rx="48" fill="#fff" stroke="#3f3d56" stroke-width="4" />
+    <rect x="143" y="157" width="174" height="174" rx="34" fill="url(#chipGradient)" />
+    <circle cx="230" cy="244" r="62" fill="#fff" opacity="0.96" />
+    <path d="M230 198v92M184 244h92" fill="none" stroke="#3f3d56" stroke-linecap="round" stroke-width="7" />
+    <path d="M206 220c9-12 24-12 33-2 10-10 25-10 34 2 10 13 3 31-10 36-9 4-15 11-17 22h-14c-2-11-8-18-17-22-13-5-20-23-9-36Z" fill="none" stroke="#3f3d56" stroke-linejoin="round" stroke-width="7" />
+    <circle cx="206" cy="220" r="7" fill="#ff6584" />
+    <circle cx="274" cy="220" r="7" fill="#12affa" />
+    <circle cx="230" cy="290" r="7" fill="#6c63ff" />
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="420" y="86" width="302" height="330" rx="18" fill="#fff" stroke="#3f3d56" stroke-width="4" />
+    <path d="M420 120h302" stroke="#3f3d56" stroke-width="4" />
+    <circle cx="448" cy="103" r="6" fill="#ff6584" />
+    <circle cx="469" cy="103" r="6" fill="#12affa" />
+    <circle cx="490" cy="103" r="6" fill="#6c63ff" />
+    <rect x="452" y="151" width="78" height="12" rx="6" fill="#12affa" />
+    <rect x="543" y="151" width="102" height="12" rx="6" fill="#e6e6e6" />
+    <rect x="452" y="187" width="128" height="10" rx="5" fill="#3f3d56" opacity="0.8" />
+    <rect x="590" y="187" width="74" height="10" rx="5" fill="#ff6584" opacity="0.75" />
+    <rect x="452" y="220" width="96" height="10" rx="5" fill="#6c63ff" opacity="0.8" />
+    <rect x="558" y="220" width="116" height="10" rx="5" fill="#e6e6e6" />
+    <rect x="452" y="253" width="156" height="10" rx="5" fill="#3f3d56" opacity="0.65" />
+    <rect x="618" y="253" width="45" height="10" rx="5" fill="#12affa" opacity="0.8" />
+    <rect x="452" y="286" width="56" height="10" rx="5" fill="#ff6584" opacity="0.75" />
+    <rect x="518" y="286" width="132" height="10" rx="5" fill="#e6e6e6" />
+    <rect x="452" y="331" width="218" height="44" rx="12" fill="#f1edff" />
+    <path d="m476 352 11 11 24-27" fill="none" stroke="#6c63ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" />
+    <rect x="529" y="347" width="96" height="10" rx="5" fill="#6c63ff" opacity="0.7" />
+  </g>
+
+  <g fill="#12affa">
+    <circle cx="401" cy="154" r="7" />
+    <circle cx="384" cy="394" r="5" />
+    <circle cx="706" cy="62" r="5" />
+  </g>
+  <g fill="none" stroke="#6c63ff" stroke-linecap="round" stroke-width="5">
+    <path d="m392 76 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" />
+    <path d="m697 401 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" />
+  </g>
+  <path d="M346 244h50" fill="none" stroke="#3f3d56" stroke-dasharray="7 9" stroke-linecap="round" stroke-width="4" opacity="0.55" />
+</svg>

@@ -135,6 +135,7 @@ const config: Config = {
         { label: '项目', position: 'right', to: 'project' },
         { label: '轻卡记-下载', position: 'right', to: 'qingka-download' },
         { label: 'AI 开发', position: 'right', to: 'ai-development' },
+        { label: 'GitHub 热榜', position: 'right', to: 'github-trending' },
         { label: '自习室', position: 'right', to: 'focus-study-room' },
         { label: '友链', position: 'right', to: 'friends' },
         { label: '关于', position: 'right', to: 'about' },
