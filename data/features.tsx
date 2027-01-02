@@ -1,7 +1,7 @@
 import Translate, { translate } from '@docusaurus/Translate'
 import { Icon } from '@iconify/react'
-import FrontendSvg from '@site/static/svg/undraw_frontend.svg'
-import BackendSvg from '@site/static/svg/undraw_backend.svg'
+import FullstackSvg from '@site/static/svg/undraw_web_developer.svg'
+import AiDevelopmentSvg from '@site/static/svg/undraw_ai_development.svg'
 import LifestyleSvg from '@site/static/svg/undraw_lifestyle.svg'
 
 export type FeatureItem = {
@@ -14,29 +14,29 @@ export type FeatureItem = {
 const FEATURES: FeatureItem[] = [
   {
     title: translate({
-      id: 'homepage.feature.frontend',
-      message: 'Web前端开发',
+      id: 'homepage.feature.fullstack',
+      message: '全栈开发',
     }),
     description: (
       <Translate>
-        熟悉前端开发的核心技术栈，能够高效构建响应式、用户友好的网页界面，擅长使用 React 和 Vue 开发单页应用，使用 Tailwind 提高开发效率，拥有良好的 TypeScript 和 HTML/CSS 编写习惯。
+        不被语言和框架限制，能够从前端界面、后端服务、数据库到部署交付一体化推进。通过 Vibe Coding 快速拆解需求、验证方案和迭代产品，同时关注可维护性、性能、安全与用户体验。
       </Translate>
     ),
-    header: <FrontendSvg className={'h-auto w-full'} height={150} role="img" />,
-    icon: <Icon icon="logos:react" className="h-4 w-4 text-neutral-500" />,
+    header: <FullstackSvg className={'h-auto w-full'} height={150} role="img" />,
+    icon: <Icon icon="mdi:layers-triple-outline" className="h-4 w-4 text-neutral-500" />,
   },
   {
     title: translate({
-      id: 'homepage.feature.backend',
-      message: '服务器后端',
+      id: 'homepage.feature.ai',
+      message: 'AI辅助开发',
     }),
     description: (
       <Translate>
-        掌握 Node.js 和 NestJS 技术栈，能够搭建高效的后端服务，熟悉 Spring Boot 生态，在企业级应用开发中有丰富的经验。能够独立设计并部署高性能、高可用的后端系统。
+        将大语言模型、AI Agent、RAG 和 Prompt Engineering 融入开发流程，用 AI 辅助完成需求分析、代码生成、重构、测试与文档编写，让想法更快落地为可用产品。
       </Translate>
     ),
-    header: <BackendSvg className={'h-auto w-full'} height={150} role="img" />,
-    icon: <Icon icon="logos:nodejs" className="h-4 w-4 text-neutral-500" />,
+    header: <AiDevelopmentSvg className={'h-auto w-full'} height={150} role="img" />,
+    icon: <Icon icon="ri:sparkling-2-line" className="h-4 w-4 text-neutral-500" />,
   },
   {
     title: translate({
