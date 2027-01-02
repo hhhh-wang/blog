@@ -21,6 +21,7 @@
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear && rimraf changelog",
     "serve": "docusaurus serve",
+    "github-trending": "node scripts/fetch-github-trending.mjs",
     "format": "biome format --write ./src",
     "lint": "biome check ./src",
     "lint:fix": "biome check --write --unsafe ./src",
